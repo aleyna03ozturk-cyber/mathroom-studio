@@ -533,6 +533,7 @@ let members = [], materials = [], notifications = [], unreadNotifs = 0;
 let activeGrade = '1. Sınıf', coachMode = 'proof', mergedNotesCache = '';
 let currentExam = { questions: [], idx: 0, wrongQueue: [], course: '', topic: '' };
 let fcIdx = 0, fcFlipped = false;
+let cachedGeminiModels = null;
 
 const I18N = {
   tr: { tab_room:'Canlı Oda', tab_courses:'Dersler & AI', tab_exam:'Sınav & İspat', tab_gano:'GANO & Çan', tab_team:'Ekip & Takvim', tab_profile:'Avatar & Profil', live_hall:'Ortak Çalışma Salonu' },
@@ -1333,8 +1334,29 @@ async function fileToBase64(file){
   });
 }
 
+async function getGeminiModels(key){
+  if(cachedGeminiModels && cachedGeminiModels.length) return cachedGeminiModels;
+  const fallback = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-2.0-flash'];
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+    if(r.ok){
+      const j = await r.json();
+      const live = (j.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => (m.name || '').replace(/^models\//, ''))
+        .filter(n => n.includes('gemini') && !/(embedding|tts|image|audio|veo|imagen|robotics|computer-use|aqa)/i.test(n));
+      const flash = live.filter(n => n.includes('flash')).reverse();
+      const rest = live.filter(n => !n.includes('flash')).reverse();
+      const combined = [...new Set([...flash, ...fallback, ...rest])];
+      if(combined.length){ cachedGeminiModels = combined; return combined; }
+    }
+  } catch(_){}
+  return fallback;
+}
+
 async function callGemini(prompt, imageFile = null){
-  if(!S.geminiKey){
+  const key = (S.geminiKey || '').trim();
+  if(!key){
     openSettings();
     toast('⚠️ Yapay zekâ için Ayarlar kısmına ücretsiz Gemini API anahtarını (AIza...) gir.');
     throw new Error('NO_KEY');
@@ -1344,18 +1366,28 @@ async function callGemini(prompt, imageFile = null){
     const b64 = await fileToBase64(imageFile);
     parts.push({ inline_data: { mime_type: imageFile.type || 'image/jpeg', data: b64 } });
   }
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-  for(const model of models){
-    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(S.geminiKey)}`, {
+  const models = await getGeminiModels(key);
+  let lastErr = '';
+  for(const model of models.slice(0, 8)){
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ parts }] })
     });
     if(resp.ok){
       const json = await resp.json();
-      return json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const txt = json.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+      if(txt) return txt;
+    } else {
+      try {
+        const e = await resp.json();
+        lastErr = `${model} (${resp.status}): ${e.error?.message || resp.statusText}`;
+      } catch(_){
+        lastErr = `${model}: HTTP ${resp.status}`;
+      }
+      if(resp.status === 400 && /API key not valid/i.test(lastErr)) break;
     }
   }
-  throw new Error('Gemini API yanıt vermedi. API anahtarını kontrol et.');
+  throw new Error(lastErr || 'Gemini API yanıt vermedi. API anahtarını kontrol et.');
 }
 
 async function ocrImageToNote(){
@@ -1389,7 +1421,7 @@ async function aiMergeTopic(){
     outEl.innerHTML = mdToHtml(res);
     renderMath(outEl);
     addPoints(10);
-  } catch(e){ outEl.textContent = e.message==='NO_KEY' ? 'Ayarlardan Gemini API anahtarını ekle.' : 'Hata: ' + e.message; }
+  } catch(e){ outEl.textContent = e.message==='NO_KEY' ? 'Ayarlardan Gemini API anahtarını ekle.' : '❌ ' + e.message; }
 }
 
 async function askTopicAssistant(e){
@@ -1399,14 +1431,21 @@ async function askTopicAssistant(e){
   const { course, topic, items } = getSelectedTopicMaterials('aiTopicSelect');
   const outEl = document.getElementById('aiMergeOutput');
   document.getElementById('aiAskInput').value = '';
-  outEl.innerHTML += `<hr style="border-color:var(--border)"><b>Sen:</b> ${esc(q)}<br><i>⏳ Düşünüyor...</i>`;
+  const tid = 'wait_' + Date.now();
+  outEl.innerHTML += `<hr style="border-color:var(--border)"><b>Sen:</b> ${esc(q)}<br><span id="${tid}"><i>⏳ Düşünüyor...</i></span>`;
+  outEl.scrollTop = outEl.scrollHeight;
   try {
     const ctx = mergedNotesCache || items.map(m => m.content_text).join('\n');
-    const res = await callGemini(`Ders: ${course}, Konu: ${topic}. Bağlam notları:\n${ctx}\n\nÖğrencinin sorusu: ${q}\nAdım adım, net ve öğretici cevapla.`);
-    outEl.innerHTML = outEl.innerHTML.replace('<i>⏳ Düşünüyor...</i>', mdToHtml(res));
+    const res = await callGemini(`Ders: ${course || 'Matematik'}, Konu: ${topic || 'Genel'}. Bağlam notları:\n${ctx}\n\nÖğrencinin sorusu: ${q}\nAdım adım, net ve öğretici cevapla.`);
+    const target = document.getElementById(tid);
+    if(target) target.innerHTML = mdToHtml(res);
     renderMath(outEl);
     outEl.scrollTop = outEl.scrollHeight;
-  } catch(err){ toast('❌ ' + err.message); }
+  } catch(err){
+    const target = document.getElementById(tid);
+    if(target) target.innerHTML = `<span style="color:var(--err)">❌ ${esc(err.message)}</span>`;
+    if(err.message !== 'NO_KEY') toast('❌ ' + err.message);
+  }
 }
 
 async function aiGenerateFromPastExams(){
@@ -1419,7 +1458,7 @@ async function aiGenerateFromPastExams(){
   try {
     const res = await callGemini(`Ders: ${course}, Konu: ${topic}. Aşağıdaki çıkmış soruların/notların tarzını ve zorluğunu analiz edip hocanın tarzında 5 YENİ sınav sorusu ve kısa çözüm yolları üret:\n${pool.map(x=>x.content_text).join('\n')}`);
     outEl.innerHTML = mdToHtml(res); renderMath(outEl);
-  } catch(e){ if(e.message!=='NO_KEY') toast('❌ ' + e.message); }
+  } catch(e){ outEl.textContent = e.message==='NO_KEY' ? 'Ayarlardan Gemini API anahtarını ekle.' : '❌ ' + e.message; if(e.message!=='NO_KEY') toast('❌ ' + e.message); }
 }
 
 async function aiExtractFormulas(){
@@ -1437,7 +1476,7 @@ async function aiExtractFormulas(){
       });
       toast('📐 Formüller Ortak Kütüphaneye de kaydedildi!');
     }
-  } catch(e){ if(e.message!=='NO_KEY') toast('❌ ' + e.message); }
+  } catch(e){ outEl.textContent = e.message==='NO_KEY' ? 'Ayarlardan Gemini API anahtarını ekle.' : '❌ ' + e.message; if(e.message!=='NO_KEY') toast('❌ ' + e.message); }
 }
 
 async function startAiExam(){
@@ -1452,7 +1491,7 @@ async function startAiExam(){
     const qs = JSON.parse(match ? match[0] : raw);
     currentExam = { questions: qs, idx: 0, wrongQueue: [], course, topic };
     renderExamQuestion();
-  } catch(e){ arena.textContent = e.message==='NO_KEY' ? 'Ayarlardan Gemini API anahtarını gir.' : 'Soru üretilemedi, tekrar dene: ' + e.message; }
+  } catch(e){ arena.textContent = e.message==='NO_KEY' ? 'Ayarlardan Gemini API anahtarını gir.' : '❌ ' + e.message; }
 }
 
 function renderExamQuestion(){
@@ -1525,7 +1564,7 @@ async function runCoachCheck(){
       : `Feynman tekniği uyguluyoruz. Konuyu hiç bilmeyen meraklı bir arkadaş rolündesin. Konu: "${th}". Kullanıcının anlatımı: "${txt}". Eksik veya yüzeysel kalan yerlerden 2 ters köşe soru sor ve anlatımı 10 üzerinden puanla.`;
     const res = await callGemini(prompt, photo || null);
     out.innerHTML = mdToHtml(res); renderMath(out); addPoints(12);
-  } catch(e){ out.textContent = e.message; }
+  } catch(e){ out.textContent = '❌ ' + e.message; }
 }
 async function runEmergencySummary(){
   const { course } = getSelectedTopicMaterials('examTopicSelect');
@@ -1535,7 +1574,7 @@ async function runEmergencySummary(){
     const courseMats = materials.filter(m => !m.deleted_at && (!course || m.course_name === course));
     const res = await callGemini(`SON GECE ACİL ÖZET MODU (${course || 'Tüm Dersler'}): Sadece en kritik formülleri, teoremleri ve sınavda en çok hata yapılan noktaları tek sayfada hızlı okunacak şekilde özetle:\n${courseMats.map(m=>m.title+': '+m.content_text).join('\n')}`);
     out.innerHTML = mdToHtml(res); renderMath(out);
-  } catch(e){ out.textContent = e.message; }
+  } catch(e){ out.textContent = '❌ ' + e.message; }
 }
 
 async function generateFlashcards(){
@@ -1692,7 +1731,7 @@ function openSettings(){
       <h4>🤖 Gemini API Anahtarı (Ücretsiz)</h4>
       <p class="muted">aistudio.google.com üzerinden aldığın <code>AIza...</code> anahtarını buraya yapıştır. Sadece kendi cihazında saklanır, GitHub'a gitmez.</p>
       <input id="apiKeyInput" type="password" style="width:100%" value="${esc(S.geminiKey)}" placeholder="AIzaSy..." />
-      <button class="btn primary sm" style="margin-top:8px" onclick="S.geminiKey=document.getElementById('apiKeyInput').value.trim();saveS();closeModal();toast('✅ Gemini API anahtarı kaydedildi!')">Kaydet</button>
+      <button class="btn primary sm" style="margin-top:8px" onclick="S.geminiKey=document.getElementById('apiKeyInput').value.trim();cachedGeminiModels=null;saveS();closeModal();toast('✅ Gemini API anahtarı kaydedildi!')">Kaydet</button>
     </div>
     <div class="muted">Bağlantı: ${sb ? '🟢 Supabase Canlı' : '🟠 config.js bekleniyor'} · PWA Hazır</div>
   `);
