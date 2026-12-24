@@ -31,14 +31,12 @@
     html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
     #bgCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
     .app { position: relative; z-index: 1; display: grid; grid-template-columns: 68px 1fr; height: 100dvh; }
-    /* Room Rail */
     .rail { background: rgba(9,13,28,.9); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 10px 6px; gap: 10px; overflow-y: auto; backdrop-filter: blur(14px); }
     body.light .rail { background: rgba(226,232,240,.92); }
     .room-btn { width: 46px; height: 46px; border-radius: 15px; border: 2px solid transparent; background: var(--surface2); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .2s; position: relative; flex-shrink: 0; }
     .room-btn:hover { transform: translateY(-2px); border-color: var(--accent2); }
     .room-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-color: #fff; box-shadow: 0 0 18px rgba(99,102,241,.55); }
     .rail-sep { width: 32px; height: 1px; background: var(--border); margin: 2px 0; }
-    /* Main Column */
     .main { display: flex; flex-direction: column; min-width: 0; height: 100dvh; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); flex-wrap: wrap; }
     .top-left, .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -52,7 +50,6 @@
     .content { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     .view { display: none; flex-direction: column; gap: 14px; }
     .view.active { display: flex; }
-    /* Cards & Controls */
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; backdrop-filter: blur(14px); box-shadow: var(--shadow); }
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
@@ -71,7 +68,6 @@
     .btn.warn { background: var(--warn); color: #111; border: none; }
     .btn.err { background: var(--err); color: #fff; border: none; }
     .btn.sm { padding: 5px 9px; font-size: 11.5px; }
-    /* Room Members & Chat */
     .member-chip { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--border); }
     .member-chip.speaking { border-color: var(--ok); box-shadow: 0 0 0 3px rgba(16,185,129,.35); }
     .chat-box { height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px; background: rgba(0,0,0,.18); border-radius: 12px; border: 1px solid var(--border); }
@@ -80,21 +76,17 @@
     .msg-bubble { background: var(--surface2); border: 1px solid var(--border); padding: 8px 11px; border-radius: 12px; max-width: 85%; font-size: 13px; line-height: 1.45; }
     .msg.me { flex-direction: row-reverse; }
     .msg.me .msg-bubble { background: rgba(99,102,241,.28); border-color: rgba(99,102,241,.5); }
-    /* Whiteboard */
     .wb-wrap { position: relative; width: 100%; height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; touch-action: none; }
     #wbCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
     #wbFloatImg { position: absolute; top: 12px; right: 12px; max-width: 180px; max-height: 160px; border-radius: 10px; border: 2px solid var(--accent2); box-shadow: var(--shadow); cursor: move; display: none; }
-    /* AI Output & Cards */
     .ai-box { background: rgba(99,102,241,.09); border: 1px solid rgba(99,102,241,.35); border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.6; max-height: 360px; overflow-y: auto; }
     .item-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
     .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(99,102,241,.2); color: #a5b4fc; border: 1px solid rgba(99,102,241,.35); }
     body.light .tag { color: #4338ca; }
     .prog-track { height: 10px; border-radius: 999px; background: rgba(148,163,184,.2); overflow: hidden; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width .35s; }
-    /* Flashcard 3D */
     .fc-card { min-height: 150px; border-radius: 14px; background: linear-gradient(135deg, rgba(99,102,241,.25), rgba(34,211,238,.18)); border: 1px solid var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; cursor: pointer; font-size: 15px; font-weight: 600; transition: transform .25s; }
     .fc-card:active { transform: scale(.98); }
-    /* Toasts & Modal */
     .toast-wrap { position: fixed; top: 14px; right: 14px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
     .toast { background: #1e293b; color: #f8fafc; border-left: 4px solid var(--accent2); padding: 11px 14px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.45); font-size: 12.5px; cursor: pointer; animation: slideIn .25s ease; }
     @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -115,17 +107,14 @@
   <canvas id="bgCanvas"></canvas>
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <!-- Generic Modal -->
   <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
     <div class="modal" id="modalBody"></div>
   </div>
 
   <div class="app">
-    <!-- Left Multi-Room Rail -->
     <aside class="rail" id="roomRail"></aside>
 
     <div class="main">
-      <!-- Top Bar -->
       <header class="topbar">
         <div class="top-left">
           <span class="brand">∫ MathRoom Studio</span>
@@ -151,7 +140,6 @@
         </div>
       </header>
 
-      <!-- Navigation Tabs -->
       <nav class="tabs" id="mainTabs">
         <button class="tab active" data-tab="room" onclick="switchTab('room')">🏠 <span data-i18n="tab_room">Canlı Oda</span></button>
         <button class="tab" data-tab="courses" onclick="switchTab('courses')">📁 <span data-i18n="tab_courses">Dersler & AI</span></button>
@@ -161,7 +149,6 @@
         <button class="tab" data-tab="profile" onclick="switchTab('profile')">🎨 <span data-i18n="tab_profile">Avatar & Profil</span></button>
       </nav>
 
-      <!-- Main Views -->
       <main class="content">
         <!-- 1. LIVE ROOM VIEW -->
         <section class="view active" id="view-room">
@@ -186,7 +173,6 @@
           </div>
 
           <div class="grid2">
-            <!-- Shared Whiteboard -->
             <div class="card">
               <div class="between" style="margin-bottom:8px">
                 <h3 style="margin:0">🖍️ Ortak Beyaz Tahta</h3>
@@ -231,7 +217,6 @@
               </div>
             </div>
 
-            <!-- Live Chat + Pomodoro -->
             <div class="card" style="display:flex;flex-direction:column;gap:10px">
               <div class="between">
                 <h3 style="margin:0">💬 Oda Sohbeti & Odak</h3>
@@ -253,7 +238,6 @@
 
         <!-- 2. COURSES, NOTES & AI VIEW -->
         <section class="view" id="view-courses">
-          <!-- Global Search -->
           <div class="card">
             <div class="row">
               <input id="globalSearch" style="flex:1" placeholder="🔎 Tüm sınıflarda, notlarda, çıkmışlarda ve formüllerde ara..." oninput="renderMaterials()" />
@@ -274,7 +258,6 @@
           </div>
 
           <div class="grid2">
-            <!-- Upload & Note Entry -->
             <div class="card">
               <h3>📤 Not / Dosya / Çıkmış Yükle</h3>
               <div class="grid2" style="gap:8px;margin-bottom:8px">
@@ -304,7 +287,6 @@
               <div id="uploadFileName" class="muted" style="margin-top:6px"></div>
             </div>
 
-            <!-- AI Merger, Missing Note Detective & Topic Assistant -->
             <div class="card">
               <div class="between">
                 <h3 style="margin:0">🤖 AI Not Birleştirici & Konu Asistanı</h3>
@@ -324,9 +306,1458 @@
             </div>
           </div>
 
-          <!-- Materials List -->
           <div class="card">
             <div class="between" style="margin-bottom:8px">
               <h3 style="margin:0">📚 Oda Klasörleri & Dosyalar</h3>
               <span class="muted" id="matCountLabel">0 kayıt</span>
             </div>
+            <div class="grid2" id="materialsList"></div>
+          </div>
+        </section>
+
+        <!-- 3. EXAM, PROOF, FLASHCARD & FEYNMAN VIEW -->
+        <section class="view" id="view-exam">
+          <div class="grid2">
+            <div class="card">
+              <h3>🎯 Kilitli Quiz / Vize / Final Motoru</h3>
+              <p class="muted">Doğru cevapta sonraki soruya geçersin; yanlış cevap <b>Otomatik Hata Defterine</b> düşer ve konuyu oturtana kadar tekrar sorulur. Testi geçince GANO konu tiki otomatik işaretlenir.</p>
+              <div class="row" style="margin-bottom:8px">
+                <select id="examTopicSelect" style="flex:1"></select>
+                <select id="examMode">
+                  <option value="quiz">⚡ Quiz (Temel)</option>
+                  <option value="vize">📘 Vize (Orta/İşlem)</option>
+                  <option value="final">🔥 Final (Zor/Kapsamlı)</option>
+                </select>
+                <button class="btn primary sm" onclick="startAiExam()">🚀 Sınavı Başlat</button>
+              </div>
+              <div id="examArena" class="ai-box">Konu ve sınav türü seçip başlat.</div>
+            </div>
+
+            <div class="card">
+              <h3>🧠 İspat Antrenmanı & Feynman Modu</h3>
+              <div class="row" style="margin-bottom:8px">
+                <button class="btn sm primary" onclick="setCoachMode('proof')">📐 İspat Kontrolü</button>
+                <button class="btn sm ok" onclick="setCoachMode('feynman')">🗣️ Feynman (Sen Anlat)</button>
+                <button class="btn sm warn" onclick="runEmergencySummary()">⚡ Son Gece Acil Özet</button>
+              </div>
+              <input id="coachTheorem" style="width:100%;margin-bottom:6px" placeholder="Teorem veya konu adı (örn: Bolzano-Weierstrass Teoremi)" />
+              <textarea id="coachInput" placeholder="İspat adımlarını veya konuyu kendi cümlelerinle yaz..."></textarea>
+              <div class="between" style="margin-top:6px">
+                <label class="btn sm">📷 İspat Fotoğrafı Ekle<input type="file" id="proofPhoto" accept="image/*" hidden /></label>
+                <button class="btn primary sm" onclick="runCoachCheck()">✨ AI Kontrol Et</button>
+              </div>
+              <div id="coachOutput" class="ai-box" style="margin-top:8px">Hazır.</div>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <div class="between" style="margin-bottom:8px">
+                <h3 style="margin:0">🃏 Flashcard & Ortak Formül Kütüphanesi</h3>
+                <button class="btn sm primary" onclick="generateFlashcards()">✨ AI Kart Üret</button>
+              </div>
+              <div class="fc-card" id="fcCard" onclick="flipFlashcard()">Kart üretmek için yukarıya bas veya formül ekle.</div>
+              <div class="between" style="margin-top:8px">
+                <button class="btn sm" onclick="navFlashcard(-1)">◀ Önceki</button>
+                <span class="muted" id="fcCounter">0 / 0</span>
+                <button class="btn sm" onclick="navFlashcard(1)">Sonraki ▶</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="between" style="margin-bottom:8px">
+                <h3 style="margin:0">📕 Otomatik Hata Defterim</h3>
+                <button class="btn sm err" onclick="clearMistakes()">Temizle</button>
+              </div>
+              <div id="mistakesList" style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PERSONAL GANO & TRANSCRIPT VIEW -->
+        <section class="view" id="view-gano">
+          <div class="card">
+            <div class="between">
+              <div>
+                <h3 style="margin:0">📊 Kişisel GANO, Çan & Transkript Simülatörü 🔒</h3>
+                <span class="muted">Bu sekmedeki tüm notlar ve transkriptin yalnızca kendi cihazında kalır; odadaki kimse göremez.</span>
+              </div>
+              <div class="row">
+                <label class="btn primary sm">📄 Transkript PDF/Foto Yükle<input type="file" accept="application/pdf,image/*" hidden onchange="parseTranscript(this)" /></label>
+                <button class="btn sm" onclick="addGanoCourse()">+ Manuel Ders Ekle</button>
+              </div>
+            </div>
+            <div class="grid3" style="margin-top:12px">
+              <div class="item-card">
+                <span class="muted">Mevcut GANO (Önceki Dönemler)</span>
+                <input type="number" step="0.01" min="0" max="4" id="prevGano" oninput="saveGanoBase()" placeholder="Örn: 1.73" />
+              </div>
+              <div class="item-card">
+                <span class="muted">Tamamlanan Toplam Kredi</span>
+                <input type="number" step="0.5" min="0" id="prevCredits" oninput="saveGanoBase()" placeholder="Örn: 60" />
+              </div>
+              <div class="item-card">
+                <span class="muted">Tahmini Yeni GANO & Baraj (1.80)</span>
+                <div class="between">
+                  <strong id="calcGanoVal" style="font-size:22px;color:var(--accent2)">0.00</strong>
+                  <span class="tag" id="calcAktsVal">0 AKTS</span>
+                </div>
+                <div class="prog-track"><div class="prog-fill" id="ganoBar" style="width:0%"></div></div>
+                <span class="muted" id="ganoStatusTxt">1.80 baraj takibi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🎓 Dönem Dersleri, Çan Harf Notu & Konu Tikleri</h3>
+            <div id="ganoCoursesList" style="display:flex;flex-direction:column;gap:10px"></div>
+          </div>
+        </section>
+
+        <!-- 5. TEAM, LEADERBOARD & CALENDAR VIEW -->
+        <section class="view" id="view-team">
+          <div class="grid2">
+            <div class="card">
+              <h3>🏆 Liderlik Tablosu & Haftalık Ortak Hedef</h3>
+              <div class="item-card" style="margin-bottom:10px">
+                <div class="between">
+                  <strong>🤝 Haftalık Ekip Hedefi (300 Puan)</strong>
+                  <span id="coopScoreTxt" class="tag">0 / 300</span>
+                </div>
+                <div class="prog-track"><div class="prog-fill" id="coopBar" style="width:0%"></div></div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>Üye</th><th>Seri</th><th>Puan</th></tr></thead>
+                  <tbody id="leaderboardBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>📅 Ortak Sınav & Ödev Takvimi</h3>
+              <form class="row" style="margin-bottom:10px" onsubmit="addCalendarEvent(event)">
+                <input id="calTitle" style="flex:1" placeholder="Örn: Analiz I Vizesi" required />
+                <select id="calType">
+                  <option value="vize">Vize</option>
+                  <option value="final">Final</option>
+                  <option value="odev">Ödev</option>
+                  <option value="quiz">Quiz</option>
+                </select>
+                <input type="date" id="calDate" required />
+                <button class="btn primary sm" type="submit">Ekle</button>
+              </form>
+              <div id="calendarList" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. AVATAR STUDIO & PROFILE VIEW -->
+        <section class="view" id="view-profile">
+          <div class="grid2">
+            <div class="card" style="text-align:center">
+              <h3>🎨 Avatar Stüdyosu</h3>
+              <div id="avatarPreview" style="display:flex;justify-content:center;margin:12px 0"></div>
+              <div class="row" style="justify-content:center;margin-bottom:10px">
+                <input id="profName" placeholder="Görünecek Adın" />
+                <input id="profStatus" placeholder="Durumun (örn: Analiz I çalışıyor 📚)" />
+              </div>
+              <button class="btn primary" onclick="saveProfile()">💾 Kaydet ve Tüm Odalara Uygula</button>
+            </div>
+            <div class="card">
+              <h3>✨ Özelleştirme Seçenekleri</h3>
+              <div class="grid2" style="gap:8px">
+                <label class="muted">Ten Rengi<select id="avSkin" style="width:100%" onchange="previewAvatar()">
+                  <option value="#fde2c8">Açık</option><option value="#f1c27d">Buğday</option><option value="#e0ac69">Esmer</option><option value="#c68642">Bronz</option><option value="#8d5524">Koyu</option>
+                </select></label>
+                <label class="muted">Saç Modeli<select id="avHair" style="width:100%" onchange="previewAvatar()">
+                  <option value="long">Uzun Düz</option><option value="curly">Kıvırcık</option><option value="bun">Topuz</option><option value="short">Kısa</option><option value="bob">Küt</option><option value="hijab">Başörtüsü</option><option value="cap">Şapkalı</option>
+                </select></label>
+                <label class="muted">Saç / Örtü Rengi<input type="color" id="avHairColor" value="#2c1b18" style="width:100%;height:34px" onchange="previewAvatar()" /></label>
+                <label class="muted">Gözlük<select id="avGlasses" style="width:100%" onchange="previewAvatar()">
+                  <option value="none">Yok</option><option value="round">Yuvarlak</option><option value="square">Kare</option><option value="sun">Güneş Gözlüğü</option>
+                </select></label>
+                <label class="muted">Aksesuar<select id="avAcc" style="width:100%" onchange="previewAvatar()">
+                  <option value="none">Yok</option><option value="headphones">Kulaklık 🎧</option><option value="earrings">Küpe ✨</option>
+                </select></label>
+                <label class="muted">Kıyafet Rengi<input type="color" id="avShirt" value="#6366f1" style="width:100%;height:34px" onchange="previewAvatar()" /></label>
+                <label class="muted">Arka Plan<input type="color" id="avBg" value="#1e1b4b" style="width:100%;height:34px" onchange="previewAvatar()" /></label>
+                <label class="muted">İfade<select id="avMood" style="width:100%" onchange="previewAvatar()">
+                  <option value="smile">Gülümseyen</option><option value="happy">Neşeli</option><option value="focus">Odaklı</option>
+                </select></label>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="between">
+              <div>
+                <h3 style="margin:0">💾 Çevrimdışı Yedekleme & Bildirimler</h3>
+                <span class="muted">Tüm kişisel GANO, hata defteri ve profil ayarlarını yedekle veya geri yükle.</span>
+              </div>
+              <div class="row">
+                <button class="btn sm ok" onclick="requestNotifPerm()">🔔 Bildirim İzni Ver</button>
+                <button class="btn sm primary" onclick="exportBackup()">⬇️ Yedek İndir (JSON)</button>
+                <label class="btn sm">⬆️ Yedek Yükle<input type="file" accept=".json" hidden onchange="importBackup(this)" /></label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+<script>
+const LS_KEY = 'mathroom_state_v2';
+const defaultState = {
+  userId: 'u_' + Math.random().toString(36).slice(2, 10),
+  displayName: 'Öğrenci',
+  statusText: 'Ders çalışıyor 📚',
+  avatar: { skin:'#f1c27d', hair:'curly', hairColor:'#2c1b18', glasses:'none', acc:'headphones', shirt:'#6366f1', bg:'#1e1b4b', mood:'smile' },
+  rooms: [],
+  activeRoom: null,
+  lang: 'tr',
+  bgEffect: 'aurora',
+  lightTheme: false,
+  geminiKey: '',
+  gano: { prevGano: 0, prevCredits: 0, courses: [] },
+  mistakes: [],
+  flashcards: []
+};
+let S = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(LS_KEY) || '{}'));
+S.avatar = Object.assign({}, defaultState.avatar, S.avatar || {});
+S.gano = Object.assign({}, defaultState.gano, S.gano || {});
+function saveS(){ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+
+let sb = null, roomChannel = null, liveChannel = null, currentRoomObj = null;
+let members = [], materials = [], notifications = [], unreadNotifs = 0;
+let activeGrade = '1. Sınıf', coachMode = 'proof', mergedNotesCache = '';
+let currentExam = { questions: [], idx: 0, wrongQueue: [], course: '', topic: '' };
+let fcIdx = 0, fcFlipped = false;
+
+const I18N = {
+  tr: { tab_room:'Canlı Oda', tab_courses:'Dersler & AI', tab_exam:'Sınav & İspat', tab_gano:'GANO & Çan', tab_team:'Ekip & Takvim', tab_profile:'Avatar & Profil', live_hall:'Ortak Çalışma Salonu' },
+  en: { tab_room:'Live Room', tab_courses:'Courses & AI', tab_exam:'Exams & Proofs', tab_gano:'GPA & Curve', tab_team:'Team & Calendar', tab_profile:'Avatar & Profile', live_hall:'Shared Study Lounge' },
+  bilingual: { tab_room:'Canlı Oda / Room', tab_courses:'Dersler & AI / Courses', tab_exam:'Sınav & Proof', tab_gano:'GANO / GPA', tab_team:'Ekip / Team', tab_profile:'Avatar / Profile', live_hall:'Ortak Çalışma Salonu / Study Lounge' }
+};
+function applyLang(){
+  const d = I18N[S.lang] || I18N.tr;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(d[k]) el.textContent = d[k]; });
+  document.getElementById('langSelect').value = S.lang;
+}
+function setLang(v){ S.lang = v; saveS(); applyLang(); toast('Dil modu: ' + v.toUpperCase()); }
+
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function renderMath(el){
+  if(!el || typeof renderMathInElement !== 'function') return;
+  try { renderMathInElement(el, { delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false }); } catch(e){}
+}
+function mdToHtml(t){
+  return esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^### (.+)$/gm, '<h4>$1</h4>').replace(/^## (.+)$/gm, '<h3>$1</h3>').replace(/\n/g, '<br>');
+}
+function toast(msg, onClick){
+  const w = document.getElementById('toastWrap');
+  const d = document.createElement('div');
+  d.className = 'toast'; d.innerHTML = msg;
+  if(onClick) d.onclick = () => { onClick(); d.remove(); };
+  w.appendChild(d);
+  setTimeout(() => d.remove(), 5500);
+}
+function openModal(html){ document.getElementById('modalBody').innerHTML = html; document.getElementById('modalBg').classList.add('open'); }
+function closeModal(){ document.getElementById('modalBg').classList.remove('open'); }
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
+  if(id === 'room') setTimeout(resizeBoard, 60);
+  if(id === 'gano') renderGano();
+  if(id === 'exam') { renderMistakes(); renderFlashcard(); }
+}
+
+function avatarSVG(av = S.avatar, size = 40){
+  const a = Object.assign({}, defaultState.avatar, av || {});
+  let hairBack = '', hairFront = '';
+  if(a.hair === 'long'){ hairBack = `<rect x="18" y="20" width="64" height="62" rx="26" fill="${a.hairColor}"/>`; hairFront = `<path d="M22 42 Q50 18 78 42 Q76 18 50 16 Q24 18 22 42Z" fill="${a.hairColor}"/>`; }
+  else if(a.hair === 'curly'){ hairBack = `<circle cx="24" cy="36" r="14" fill="${a.hairColor}"/><circle cx="76" cy="36" r="14" fill="${a.hairColor}"/><circle cx="22" cy="54" r="13" fill="${a.hairColor}"/><circle cx="78" cy="54" r="13" fill="${a.hairColor}"/><circle cx="50" cy="24" r="22" fill="${a.hairColor}"/>`; }
+  else if(a.hair === 'bun'){ hairBack = `<circle cx="50" cy="14" r="12" fill="${a.hairColor}"/>`; hairFront = `<path d="M25 40 Q50 18 75 40 Q74 20 50 19 Q26 20 25 40Z" fill="${a.hairColor}"/>`; }
+  else if(a.hair === 'bob'){ hairBack = `<rect x="20" y="20" width="60" height="44" rx="22" fill="${a.hairColor}"/>`; }
+  else if(a.hair === 'short'){ hairFront = `<path d="M25 38 Q50 18 75 38 Q72 17 50 16 Q28 17 25 38Z" fill="${a.hairColor}"/>`; }
+  else if(a.hair === 'hijab'){ hairBack = `<path d="M18 86 L20 42 Q22 14 50 14 Q78 14 80 42 L82 86 Z" fill="${a.hairColor}"/>`; }
+  else if(a.hair === 'cap'){ hairFront = `<path d="M24 34 Q50 14 76 34 Z" fill="${a.hairColor}"/><rect x="22" y="31" width="62" height="7" rx="3" fill="${a.hairColor}"/>`; }
+
+  let glasses = '';
+  if(a.glasses === 'round') glasses = `<circle cx="39" cy="48" r="7" fill="none" stroke="#1e293b" stroke-width="2.5"/><circle cx="61" cy="48" r="7" fill="none" stroke="#1e293b" stroke-width="2.5"/><line x1="46" y1="48" x2="54" y2="48" stroke="#1e293b" stroke-width="2.5"/>`;
+  else if(a.glasses === 'square') glasses = `<rect x="31" y="42" width="15" height="11" rx="2" fill="none" stroke="#1e293b" stroke-width="2.5"/><rect x="54" y="42" width="15" height="11" rx="2" fill="none" stroke="#1e293b" stroke-width="2.5"/><line x1="46" y1="47" x2="54" y2="47" stroke="#1e293b" stroke-width="2.5"/>`;
+  else if(a.glasses === 'sun') glasses = `<rect x="31" y="42" width="15" height="11" rx="3" fill="#0f172a"/><rect x="54" y="42" width="15" height="11" rx="3" fill="#0f172a"/><line x1="46" y1="46" x2="54" y2="46" stroke="#0f172a" stroke-width="2.5"/>`;
+
+  let acc = '';
+  if(a.acc === 'headphones') acc = `<path d="M22 48 Q22 16 50 16 Q78 16 78 48" fill="none" stroke="#22d3ee" stroke-width="4"/><rect x="16" y="43" width="8" height="15" rx="4" fill="#6366f1"/><rect x="76" y="43" width="8" height="15" rx="4" fill="#6366f1"/>`;
+  else if(a.acc === 'earrings') acc = `<circle cx="24" cy="58" r="3" fill="#fbbf24"/><circle cx="76" cy="58" r="3" fill="#fbbf24"/>`;
+
+  const mouth = a.mood === 'happy' ? `<path d="M40 60 Q50 70 60 60 Z" fill="#fff" stroke="#7c2d12" stroke-width="1.5"/>`
+    : a.mood === 'focus' ? `<line x1="43" y1="62" x2="57" y2="62" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>`
+    : `<path d="M41 60 Q50 67 59 60" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>`;
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.2)">
+    <rect width="100" height="100" fill="${a.bg}"/>
+    ${hairBack}
+    <path d="M22 100 Q26 76 50 76 Q74 76 78 100 Z" fill="${a.shirt}"/>
+    <rect x="43" y="68" width="14" height="12" rx="4" fill="${a.skin}"/>
+    <circle cx="50" cy="48" r="24" fill="${a.skin}"/>
+    ${hairFront}
+    <circle cx="39" cy="48" r="3" fill="#1e293b"/><circle cx="61" cy="48" r="3" fill="#1e293b"/>
+    ${mouth}${glasses}${acc}
+  </svg>`;
+}
+function loadProfileUI(){
+  document.getElementById('profName').value = S.displayName;
+  document.getElementById('profStatus').value = S.statusText;
+  ['skin','hair','hairColor','glasses','acc','shirt','bg','mood'].forEach(k => {
+    const el = document.getElementById('av' + k[0].toUpperCase() + k.slice(1));
+    if(el) el.value = S.avatar[k];
+  });
+  previewAvatar();
+}
+function previewAvatar(){
+  const av = {
+    skin: document.getElementById('avSkin').value, hair: document.getElementById('avHair').value,
+    hairColor: document.getElementById('avHairColor').value, glasses: document.getElementById('avGlasses').value,
+    acc: document.getElementById('avAcc').value, shirt: document.getElementById('avShirt').value,
+    bg: document.getElementById('avBg').value, mood: document.getElementById('avMood').value
+  };
+  document.getElementById('avatarPreview').innerHTML = avatarSVG(av, 118);
+  return av;
+}
+async function saveProfile(){
+  S.displayName = document.getElementById('profName').value.trim() || 'Öğrenci';
+  S.statusText = document.getElementById('profStatus').value.trim() || 'Çevrimiçi';
+  S.avatar = previewAvatar();
+  saveS();
+  if(sb && S.activeRoom){
+    await sb.from('room_members').upsert({
+      id: `${S.activeRoom}_${S.userId}`, room_code: S.activeRoom, user_id: S.userId,
+      display_name: S.displayName, avatar_json: S.avatar, status_text: S.statusText, last_seen: new Date().toISOString()
+    });
+  }
+  toast('✅ Avatar ve profilin güncellendi!');
+}
+
+function initSupabase(){
+  const cfg = window.MATHROOM_CONFIG;
+  if(cfg && cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && !cfg.SUPABASE_URL.includes('BURAYA')){
+    sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+    document.getElementById('connPill').textContent = '🟢 Canlı';
+  } else {
+    document.getElementById('connPill').textContent = '🟠 Yerel Mod';
+  }
+  renderRoomRail();
+  if(S.activeRoom) selectRoom(S.activeRoom);
+  else openJoinCreateModal();
+}
+
+function renderRoomRail(){
+  const rail = document.getElementById('roomRail');
+  rail.innerHTML = S.rooms.map(r => `
+    <button class="room-btn ${r.code===S.activeRoom?'active':''}" onclick="selectRoom('${esc(r.code)}')" title="${esc(r.name)} (${esc(r.code)})">
+      ${esc((r.name||'OD').slice(0,2).toUpperCase())}
+    </button>
+  `).join('') + `
+    <div class="rail-sep"></div>
+    <button class="room-btn" onclick="openJoinCreateModal()" title="Oda Aç veya Kodla Katıl">＋</button>
+  `;
+}
+
+function openJoinCreateModal(){
+  openModal(`
+    <h3>🚪 Çalışma Odası Aç veya Katıl</h3>
+    <p class="muted">Birden fazla odada aynı anda bulunabilirsin; çıkış yapmadığın sürece tüm odaların sol menüde kalır.</p>
+    <div class="item-card" style="margin-bottom:10px">
+      <h4>🔑 Oda Kodu ile Katıl</h4>
+      <div class="row">
+        <input id="joinCodeIn" style="flex:1;text-transform:uppercase" placeholder="Örn: MTH-4821" />
+        <button class="btn primary" onclick="joinRoomByCode()">Katıl</button>
+      </div>
+    </div>
+    <div class="item-card">
+      <h4>✨ Yeni Oda Oluştur</h4>
+      <div class="row">
+        <input id="newRoomNameIn" style="flex:1" placeholder="Oda adı (örn: Matematik Tayfası)" />
+        <button class="btn ok" onclick="createNewRoom()">Oluştur</button>
+      </div>
+    </div>
+  `);
+}
+
+async function createNewRoom(){
+  const name = (document.getElementById('newRoomNameIn').value || '').trim() || 'Çalışma Odası';
+  const code = 'MTH-' + Math.floor(1000 + Math.random() * 9000);
+  if(sb){
+    const { error } = await sb.from('rooms').insert({ code, name, owner_id: S.userId, is_locked: false });
+    if(error){ toast('❌ Oda oluşturulamadı: ' + error.message); return; }
+    await sb.from('room_members').upsert({
+      id: `${code}_${S.userId}`, room_code: code, user_id: S.userId, display_name: S.displayName,
+      avatar_json: S.avatar, role: 'owner', status_text: S.statusText, points: 10, streak: 1
+    });
+  }
+  if(!S.rooms.some(r => r.code === code)) S.rooms.push({ code, name });
+  S.activeRoom = code; saveS();
+  closeModal(); renderRoomRail(); selectRoom(code);
+  toast(`🎉 <b>${esc(name)}</b> açıldı! Kod: <b>${code}</b>`);
+}
+
+async function joinRoomByCode(){
+  const code = (document.getElementById('joinCodeIn').value || '').trim().toUpperCase();
+  if(!code) return;
+  let roomName = code;
+  if(sb){
+    const { data, error } = await sb.from('rooms').select('*').eq('code', code).maybeSingle();
+    if(error || !data){ toast('❌ Bu kodla bir oda bulunamadı.'); return; }
+    if(data.is_locked && data.owner_id !== S.userId){ toast('🔒 Bu oda kurucusu tarafından kilitlenmiş.'); return; }
+    roomName = data.name;
+    await sb.from('room_members').upsert({
+      id: `${code}_${S.userId}`, room_code: code, user_id: S.userId, display_name: S.displayName,
+      avatar_json: S.avatar, role: data.owner_id === S.userId ? 'owner' : 'member', status_text: S.statusText
+    });
+  }
+  if(!S.rooms.some(r => r.code === code)) S.rooms.push({ code, name: roomName });
+  S.activeRoom = code; saveS();
+  closeModal(); renderRoomRail(); selectRoom(code);
+  toast(`✅ <b>${esc(roomName)}</b> odasına katıldın!`);
+}
+
+async function selectRoom(code){
+  S.activeRoom = code; saveS();
+  renderRoomRail();
+  const localR = S.rooms.find(r => r.code === code) || { code, name: code };
+  document.getElementById('roomHeaderPill').textContent = '🏠 ' + localR.name;
+  document.getElementById('roomCodePill').textContent = '📋 ' + code;
+  if(!sb) return;
+
+  const { data: room } = await sb.from('rooms').select('*').eq('code', code).maybeSingle();
+  if(room){
+    currentRoomObj = room;
+    localR.name = room.name; saveS(); renderRoomRail();
+    document.getElementById('roomHeaderPill').textContent = (room.is_locked ? '🔒 ' : '🏠 ') + room.name;
+    document.getElementById('roleBadge').textContent = room.owner_id === S.userId ? '👑 Kurucu' : '👤 Üye';
+  }
+  await sb.from('room_members').upsert({
+    id: `${code}_${S.userId}`, room_code: code, user_id: S.userId, display_name: S.displayName,
+    avatar_json: S.avatar, role: (room && room.owner_id === S.userId) ? 'owner' : 'member',
+    status_text: S.statusText, last_seen: new Date().toISOString()
+  });
+
+  await Promise.all([fetchMembers(), fetchChat(), fetchMaterials(), fetchNotifications(), fetchCalendar()]);
+  subscribeRoom(code);
+}
+
+function subscribeRoom(code){
+  if(roomChannel) sb.removeChannel(roomChannel);
+  if(liveChannel) sb.removeChannel(liveChannel);
+
+  roomChannel = sb.channel('db-' + code)
+    .on('postgres_changes', { event:'*', schema:'public', table:'messages', filter:`room_code=eq.${code}` }, () => fetchChat())
+    .on('postgres_changes', { event:'*', schema:'public', table:'materials', filter:`room_code=eq.${code}` }, () => fetchMaterials())
+    .on('postgres_changes', { event:'*', schema:'public', table:'room_members', filter:`room_code=eq.${code}` }, () => fetchMembers())
+    .on('postgres_changes', { event:'*', schema:'public', table:'calendar_events', filter:`room_code=eq.${code}` }, () => fetchCalendar())
+    .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications', filter:`room_code=eq.${code}` }, payload => {
+      const n = payload.new;
+      notifications.unshift(n);
+      unreadNotifs++;
+      updateNotifBadge();
+      const txt = `🔔 <b>${esc(n.actor_name)}</b>, <i>${esc(n.folder_path)}</i> klasörüne <b>${esc(n.file_name)}</b> dosyasını yükledi.`;
+      toast(txt, () => switchTab('courses'));
+      if('Notification' in window && Notification.permission === 'granted'){
+        new Notification('MathRoom Studio', { body: `${n.actor_name}, ${n.folder_path} klasörüne ${n.file_name} yükledi.` });
+      }
+    })
+    .subscribe();
+
+  liveChannel = sb.channel('live-' + code, { config: { broadcast: { self: false } } })
+    .on('broadcast', { event:'wb-stroke' }, ({ payload }) => drawSegment(payload, false))
+    .on('broadcast', { event:'wb-clear' }, () => clearBoard(false))
+    .on('broadcast', { event:'wb-bg' }, ({ payload }) => loadRemoteBoardBg(payload.url))
+    .on('broadcast', { event:'signal' }, ({ payload }) => toast(payload.text))
+    .on('broadcast', { event:'pomo' }, ({ payload }) => syncPomoRemote(payload))
+    .on('broadcast', { event:'rtc' }, ({ payload }) => handleRtcSignal(payload))
+    .subscribe();
+}
+
+function copyRoomCode(){
+  if(!S.activeRoom) return;
+  navigator.clipboard?.writeText(S.activeRoom);
+  toast('📋 Oda kodu kopyalandı: <b>' + S.activeRoom + '</b>');
+}
+
+function openRoomManage(){
+  if(!S.activeRoom) return openJoinCreateModal();
+  const isOwner = !currentRoomObj || currentRoomObj.owner_id === S.userId;
+  openModal(`
+    <h3>⚙️ Oda Ayarları (${esc(S.activeRoom)})</h3>
+    <div class="item-card" style="margin-bottom:10px">
+      <label class="muted">Oda Adını Değiştir</label>
+      <div class="row">
+        <input id="renameRoomIn" style="flex:1" value="${esc(currentRoomObj?.name || S.activeRoom)}" />
+        <button class="btn primary sm" onclick="renameRoom()">Kaydet</button>
+      </div>
+    </div>
+    ${isOwner ? `<div class="item-card" style="margin-bottom:10px">
+      <div class="between">
+        <span>Yeni üye katılımını kilitle</span>
+        <button class="btn warn sm" onclick="toggleRoomLock()">${currentRoomObj?.is_locked ? '🔓 Kilidi Aç' : '🔒 Odayı Kilitle'}</button>
+      </div>
+    </div>` : ''}
+    <div class="between">
+      <button class="btn err sm" onclick="leaveCurrentRoom()">🚪 Odadan Çık</button>
+      <button class="btn sm" onclick="closeModal()">Kapat</button>
+    </div>
+  `);
+}
+
+async function renameRoom(){
+  const name = document.getElementById('renameRoomIn').value.trim();
+  if(!name || !S.activeRoom) return;
+  if(sb) await sb.from('rooms').update({ name }).eq('code', S.activeRoom);
+  const r = S.rooms.find(x => x.code === S.activeRoom);
+  if(r) r.name = name;
+  if(currentRoomObj) currentRoomObj.name = name;
+  saveS(); renderRoomRail();
+  document.getElementById('roomHeaderPill').textContent = '🏠 ' + name;
+  closeModal(); toast('✅ Oda adı güncellendi.');
+}
+
+async function toggleRoomLock(){
+  if(!sb || !currentRoomObj) return;
+  const next = !currentRoomObj.is_locked;
+  await sb.from('rooms').update({ is_locked: next }).eq('code', S.activeRoom);
+  currentRoomObj.is_locked = next;
+  closeModal(); selectRoom(S.activeRoom);
+  toast(next ? '🔒 Oda kilitlendi.' : '🔓 Oda kilidi açıldı.');
+}
+
+async function leaveCurrentRoom(){
+  const code = S.activeRoom;
+  if(sb) await sb.from('room_members').delete().eq('id', `${code}_${S.userId}`);
+  S.rooms = S.rooms.filter(r => r.code !== code);
+  S.activeRoom = S.rooms[0]?.code || null;
+  saveS(); closeModal(); renderRoomRail();
+  if(S.activeRoom) selectRoom(S.activeRoom); else openJoinCreateModal();
+}
+
+async function addPoints(pts){
+  if(!sb || !S.activeRoom) return;
+  const me = members.find(m => m.user_id === S.userId);
+  const next = (me?.points || 0) + pts;
+  await sb.from('room_members').update({ points: next, last_seen: new Date().toISOString() }).eq('id', `${S.activeRoom}_${S.userId}`);
+}
+
+async function fetchMembers(){
+  if(!sb || !S.activeRoom) return;
+  const { data } = await sb.from('room_members').select('*').eq('room_code', S.activeRoom).order('points', { ascending: false });
+  members = data || [];
+  document.getElementById('membersList').innerHTML = members.map(m => `
+    <div class="member-chip" id="mchip-${esc(m.user_id)}">
+      ${avatarSVG(m.avatar_json, 34)}
+      <div>
+        <div style="font-size:12.5px;font-weight:700">${esc(m.display_name)} ${m.role==='owner'?'👑':''}</div>
+        <div class="muted" style="font-size:11px">${esc(m.status_text || 'Çevrimiçi')}</div>
+      </div>
+    </div>
+  `).join('') || '<span class="muted">Henüz kimse yok.</span>';
+
+  const totalPts = members.reduce((s, m) => s + (m.points || 0), 0);
+  document.getElementById('coopScoreTxt').textContent = `${totalPts} / 300`;
+  document.getElementById('coopBar').style.width = Math.min(100, Math.round(totalPts / 3)) + '%';
+  document.getElementById('leaderboardBody').innerHTML = members.map((m, i) => `
+    <tr>
+      <td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td>
+      <td><div class="row">${avatarSVG(m.avatar_json, 26)} <b>${esc(m.display_name)}</b></div></td>
+      <td>🔥 ${m.streak || 1}</td>
+      <td><strong>${m.points || 0}</strong></td>
+    </tr>
+  `).join('');
+}
+
+async function fetchChat(){
+  if(!sb || !S.activeRoom) return;
+  const { data } = await sb.from('messages').select('*').eq('room_code', S.activeRoom).order('created_at', { ascending: true }).limit(80);
+  const box = document.getElementById('chatBox');
+  box.innerHTML = (data || []).map(m => `
+    <div class="msg ${m.user_id === S.userId ? 'me' : ''}">
+      ${avatarSVG(m.avatar_json, 30)}
+      <div class="msg-bubble">
+        <div style="font-size:11px;font-weight:700;color:var(--accent2);margin-bottom:2px">${esc(m.sender_name)}</div>
+        <div>${mdToHtml(m.content)}</div>
+      </div>
+    </div>
+  `).join('') || '<div class="muted">Sohbeti başlat! Formül yazmak için $x^2$ kullanabilirsin.</div>';
+  renderMath(box);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendChat(e){
+  e.preventDefault();
+  const inp = document.getElementById('chatInput');
+  const content = inp.value.trim();
+  if(!content || !S.activeRoom) return;
+  inp.value = '';
+  if(sb){
+    await sb.from('messages').insert({
+      room_code: S.activeRoom, user_id: S.userId, sender_name: S.displayName, avatar_json: S.avatar, content
+    });
+    addPoints(2);
+  }
+}
+
+function sendSilentSignal(type){
+  const text = type === 'stuck'
+    ? `🙋 <b>${esc(S.displayName)}</b>: "Burada takıldım, tekrar anlatabilir misin?"`
+    : `🔥 <b>${esc(S.displayName)}</b>: "Çok iyi oturdu!"`;
+  toast(text);
+  liveChannel?.send({ type:'broadcast', event:'signal', payload:{ text } });
+}
+
+let localAudioStream = null, localScreenStream = null;
+const peers = {};
+const rtcCfg = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+async function toggleVoice(){
+  const btn = document.getElementById('micBtn');
+  if(localAudioStream){
+    localAudioStream.getTracks().forEach(t => t.stop());
+    localAudioStream = null;
+    Object.values(peers).forEach(pc => pc.close());
+    for(const k in peers) delete peers[k];
+    btn.textContent = '🎙️ Ses Aç'; btn.classList.remove('ok'); btn.classList.add('primary');
+    document.getElementById('mchip-' + S.userId)?.classList.remove('speaking');
+    return;
+  }
+  try {
+    localAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    btn.textContent = '🔇 Sesi Kapat'; btn.classList.remove('primary'); btn.classList.add('ok');
+    document.getElementById('mchip-' + S.userId)?.classList.add('speaking');
+    liveChannel?.send({ type:'broadcast', event:'rtc', payload:{ kind:'join', from: S.userId } });
+    toast('🎙️ Mikrofon açıldı! Odadaki arkadaşlar seni duyabilir.');
+  } catch(err){ toast('❌ Mikrofon izni alınamadı: ' + err.message); }
+}
+
+async function toggleScreenShare(){
+  if(!navigator.mediaDevices?.getDisplayMedia){
+    toast('ℹ️ Mobil/tablet tarayıcısında ekran paylaşımı yerine aşağıdaki <b>Ortak Beyaz Tahtaya Fotoğraf/PDF</b> ekleyebilirsin!');
+    return;
+  }
+  if(localScreenStream){
+    localScreenStream.getTracks().forEach(t => t.stop());
+    localScreenStream = null;
+    document.getElementById('remoteMediaWrap').style.display = 'none';
+    document.getElementById('screenBtn').textContent = '🖥️ Ekran Paylaş';
+    return;
+  }
+  try {
+    localScreenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+    const v = document.getElementById('remoteScreenVideo');
+    v.srcObject = localScreenStream; v.muted = true;
+    document.getElementById('remoteMediaWrap').style.display = 'block';
+    document.getElementById('screenBtn').textContent = '🛑 Paylaşımı Durdur';
+    if(!localAudioStream) await toggleVoice();
+    Object.values(peers).forEach(pc => localScreenStream.getTracks().forEach(t => pc.addTrack(t, localScreenStream)));
+    liveChannel?.send({ type:'broadcast', event:'rtc', payload:{ kind:'join', from: S.userId } });
+  } catch(err){ toast('Ekran paylaşımı iptal edildi.'); }
+}
+
+function getPeer(remoteId){
+  if(peers[remoteId]) return peers[remoteId];
+  const pc = new RTCPeerConnection(rtcCfg);
+  peers[remoteId] = pc;
+  if(localAudioStream) localAudioStream.getTracks().forEach(t => pc.addTrack(t, localAudioStream));
+  if(localScreenStream) localScreenStream.getTracks().forEach(t => pc.addTrack(t, localScreenStream));
+  pc.onicecandidate = e => {
+    if(e.candidate) liveChannel?.send({ type:'broadcast', event:'rtc', payload:{ kind:'ice', from:S.userId, to:remoteId, candidate:e.candidate } });
+  };
+  pc.ontrack = e => {
+    if(e.track.kind === 'video'){
+      const v = document.getElementById('remoteScreenVideo');
+      v.srcObject = e.streams[0]; v.muted = false;
+      document.getElementById('remoteMediaWrap').style.display = 'block';
+    } else {
+      let a = document.getElementById('aud-' + remoteId);
+      if(!a){ a = document.createElement('audio'); a.id = 'aud-' + remoteId; a.autoplay = true; document.getElementById('audioContainer').appendChild(a); }
+      a.srcObject = e.streams[0];
+    }
+  };
+  return pc;
+}
+
+async function handleRtcSignal(p){
+  if(p.to && p.to !== S.userId) return;
+  if(p.kind === 'join' && (localAudioStream || localScreenStream)){
+    const pc = getPeer(p.from);
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    liveChannel?.send({ type:'broadcast', event:'rtc', payload:{ kind:'offer', from:S.userId, to:p.from, sdp:offer } });
+  } else if(p.kind === 'offer'){
+    const pc = getPeer(p.from);
+    await pc.setRemoteDescription(new RTCSessionDescription(p.sdp));
+    const ans = await pc.createAnswer();
+    await pc.setLocalDescription(ans);
+    liveChannel?.send({ type:'broadcast', event:'rtc', payload:{ kind:'answer', from:S.userId, to:p.from, sdp:ans } });
+  } else if(p.kind === 'answer' && peers[p.from]){
+    await peers[p.from].setRemoteDescription(new RTCSessionDescription(p.sdp));
+  } else if(p.kind === 'ice' && peers[p.from]){
+    try { await peers[p.from].addIceCandidate(new RTCIceCandidate(p.candidate)); } catch(e){}
+  }
+}
+
+const wbCanvas = document.getElementById('wbCanvas');
+const wbCtx = wbCanvas.getContext('2d');
+let wbDrawing = false, wbLast = null, penOnly = false, wbBgImg = null;
+let pdfDoc = null, pdfPageNum = 1;
+
+function resizeBoard(){
+  const wrap = document.getElementById('wbWrap');
+  if(!wrap.clientWidth) return;
+  const img = wbCanvas.width ? wbCanvas.toDataURL() : null;
+  wbCanvas.width = wrap.clientWidth; wbCanvas.height = wrap.clientHeight;
+  redrawBg();
+  if(img){ const im = new Image(); im.onload = () => wbCtx.drawImage(im, 0, 0); im.src = img; }
+}
+function redrawBg(){
+  const mode = document.getElementById('wbGrid').value;
+  wbCtx.save();
+  wbCtx.fillStyle = mode === 'white' || mode === 'grid' || mode === 'xy' ? '#f8fafc' : '#0f172a';
+  wbCtx.fillRect(0, 0, wbCanvas.width, wbCanvas.height);
+  if(mode === 'grid' || mode === 'xy'){
+    wbCtx.strokeStyle = 'rgba(99,102,241,0.16)'; wbCtx.lineWidth = 1;
+    for(let x=0;x<wbCanvas.width;x+=24){ wbCtx.beginPath(); wbCtx.moveTo(x,0); wbCtx.lineTo(x,wbCanvas.height); wbCtx.stroke(); }
+    for(let y=0;y<wbCanvas.height;y+=24){ wbCtx.beginPath(); wbCtx.moveTo(0,y); wbCtx.lineTo(wbCanvas.width,y); wbCtx.stroke(); }
+  }
+  if(mode === 'xy'){
+    const cx = wbCanvas.width/2, cy = wbCanvas.height/2;
+    wbCtx.strokeStyle = '#334155'; wbCtx.lineWidth = 2;
+    wbCtx.beginPath(); wbCtx.moveTo(0,cy); wbCtx.lineTo(wbCanvas.width,cy); wbCtx.moveTo(cx,0); wbCtx.lineTo(cx,wbCanvas.height); wbCtx.stroke();
+  }
+  if(mode === 'dots'){
+    wbCtx.fillStyle = 'rgba(148,163,184,0.35)';
+    for(let x=16;x<wbCanvas.width;x+=24) for(let y=16;y<wbCanvas.height;y+=24){ wbCtx.fillRect(x,y,2,2); }
+  }
+  if(wbBgImg) wbCtx.drawImage(wbBgImg, 0, 0, wbCanvas.width, wbCanvas.height);
+  wbCtx.restore();
+}
+function togglePenOnly(){
+  penOnly = !penOnly;
+  document.getElementById('penOnlyBtn').textContent = '✏️ Kalem Modu: ' + (penOnly ? 'Açık (iPad)' : 'Kapalı');
+}
+function getPos(e){
+  const r = wbCanvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (wbCanvas.width / r.width), y: (e.clientY - r.top) * (wbCanvas.height / r.height) };
+}
+wbCanvas.addEventListener('pointerdown', e => {
+  if(penOnly && e.pointerType === 'touch') return;
+  wbDrawing = true; wbLast = getPos(e); wbCanvas.setPointerCapture(e.pointerId);
+});
+wbCanvas.addEventListener('pointermove', e => {
+  if(!wbDrawing) return;
+  if(penOnly && e.pointerType === 'touch') return;
+  const p = getPos(e);
+  const tool = document.getElementById('wbTool').value;
+  const seg = { x0:wbLast.x/wbCanvas.width, y0:wbLast.y/wbCanvas.height, x1:p.x/wbCanvas.width, y1:p.y/wbCanvas.height, color:document.getElementById('wbColor').value, size:+document.getElementById('wbSize').value, tool };
+  drawSegment(seg, true);
+  wbLast = p;
+});
+wbCanvas.addEventListener('pointerup', () => { wbDrawing = false; wbLast = null; });
+
+function drawSegment(s, emit){
+  wbCtx.save();
+  wbCtx.lineCap = 'round';
+  if(s.tool === 'eraser'){ wbCtx.strokeStyle = document.getElementById('wbGrid').value === 'dark' || document.getElementById('wbGrid').value === 'dots' ? '#0f172a' : '#f8fafc'; wbCtx.lineWidth = s.size * 3; }
+  else if(s.tool === 'hl'){ wbCtx.strokeStyle = s.color; wbCtx.globalAlpha = 0.28; wbCtx.lineWidth = s.size * 4; }
+  else { wbCtx.strokeStyle = s.color; wbCtx.lineWidth = s.size; }
+  wbCtx.beginPath();
+  wbCtx.moveTo(s.x0 * wbCanvas.width, s.y0 * wbCanvas.height);
+  wbCtx.lineTo(s.x1 * wbCanvas.width, s.y1 * wbCanvas.height);
+  wbCtx.stroke();
+  wbCtx.restore();
+  if(emit) liveChannel?.send({ type:'broadcast', event:'wb-stroke', payload:s });
+}
+function clearBoard(emit){ wbBgImg = null; redrawBg(); if(emit) liveChannel?.send({ type:'broadcast', event:'wb-clear', payload:{} }); }
+
+async function wbLoadImage(input, mode){
+  const f = input.files[0]; if(!f) return;
+  const url = URL.createObjectURL(f);
+  if(mode === 'card'){
+    const el = document.getElementById('wbFloatImg');
+    el.src = url; el.style.display = 'block';
+    makeDraggable(el);
+  } else {
+    const im = new Image();
+    im.onload = () => { wbBgImg = im; redrawBg(); };
+    im.src = url;
+    if(sb && S.activeRoom){
+      const path = `${S.activeRoom}/wb_${Date.now()}_${f.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+      const { error } = await sb.storage.from('room-files').upload(path, f);
+      if(!error){
+        const pub = sb.storage.from('room-files').getPublicUrl(path).data.publicUrl;
+        liveChannel?.send({ type:'broadcast', event:'wb-bg', payload:{ url: pub } });
+      }
+    }
+  }
+}
+function loadRemoteBoardBg(url){ const im = new Image(); im.crossOrigin='anonymous'; im.onload = () => { wbBgImg = im; redrawBg(); }; im.src = url; }
+
+function makeDraggable(el){
+  let ox=0, oy=0, dragging=false;
+  el.onpointerdown = e => { dragging=true; ox=e.clientX-el.offsetLeft; oy=e.clientY-el.offsetTop; el.setPointerCapture(e.pointerId); };
+  el.onpointermove = e => { if(!dragging) return; el.style.left=(e.clientX-ox)+'px'; el.style.top=(e.clientY-oy)+'px'; el.style.right='auto'; };
+  el.onpointerup = () => dragging=false;
+}
+
+async function wbLoadPdf(input){
+  const f = input.files[0]; if(!f || !window.pdfjsLib) return;
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const buf = await f.arrayBuffer();
+  pdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+  pdfPageNum = 1;
+  document.getElementById('pdfNav').style.display = 'inline-flex';
+  renderPdfPage();
+}
+async function renderPdfPage(){
+  if(!pdfDoc) return;
+  const page = await pdfDoc.getPage(pdfPageNum);
+  const vp = page.getViewport({ scale: 1.4 });
+  const off = document.createElement('canvas'); off.width = vp.width; off.height = vp.height;
+  await page.render({ canvasContext: off.getContext('2d'), viewport: vp }).promise;
+  const im = new Image(); im.onload = () => { wbBgImg = im; redrawBg(); }; im.src = off.toDataURL();
+  document.getElementById('pdfPageInfo').textContent = `${pdfPageNum}/${pdfDoc.numPages}`;
+}
+function wbPdfPage(d){ if(!pdfDoc) return; pdfPageNum = Math.max(1, Math.min(pdfDoc.numPages, pdfPageNum + d)); renderPdfPage(); }
+
+async function saveBoardToNotes(){
+  if(!S.activeRoom) return;
+  const course = prompt('Hangi ders klasörüne kaydedilsin?', 'Analiz I') || 'Genel';
+  const topic = prompt('Konu adı?', 'Tahta Çözümü') || 'Genel';
+  const blob = await new Promise(res => wbCanvas.toBlob(res, 'image/png'));
+  const fileName = `Tahta_${Date.now()}.png`;
+  let fileUrl = null;
+  if(sb && blob){
+    const path = `${S.activeRoom}/${fileName}`;
+    await sb.storage.from('room-files').upload(path, blob);
+    fileUrl = sb.storage.from('room-files').getPublicUrl(path).data.publicUrl;
+    await sb.from('materials').insert({
+      room_code: S.activeRoom, grade: activeGrade, term: 'Güz', course_name: course, topic_name: topic,
+      item_type: 'board', title: `Tahta Çözümü (${topic})`, content_text: 'Ortak beyaz tahtadan kaydedildi.',
+      file_url: fileUrl, file_name: fileName, uploaded_by: S.userId, uploader_name: S.displayName
+    });
+    await sb.from('notifications').insert({
+      room_code: S.activeRoom, actor_name: S.displayName, folder_path: `${activeGrade} → ${course} → ${topic}`, file_name: fileName
+    });
+    addPoints(15);
+    toast('💾 Tahta çözümü ders notlarına kaydedildi ve ekibe bildirildi!');
+  }
+}
+
+let pomoSec = 1500, pomoTimer = null, lofiCtx = null, lofiNode = null;
+function updatePomoUI(){
+  const m = String(Math.floor(pomoSec/60)).padStart(2,'0'), s = String(pomoSec%60).padStart(2,'0');
+  document.getElementById('pomoDisplay').textContent = `${m}:${s}`;
+}
+function togglePomo(){
+  if(pomoTimer){ clearInterval(pomoTimer); pomoTimer = null; liveChannel?.send({type:'broadcast',event:'pomo',payload:{running:false,sec:pomoSec}}); return; }
+  pomoTimer = setInterval(() => { if(pomoSec > 0){ pomoSec--; updatePomoUI(); } else { clearInterval(pomoTimer); pomoTimer=null; toast('⏰ Pomodoro bitti! Mola zamanı ☕'); addPoints(20); } }, 1000);
+  liveChannel?.send({type:'broadcast',event:'pomo',payload:{running:true,sec:pomoSec}});
+}
+function resetPomo(){ clearInterval(pomoTimer); pomoTimer = null; pomoSec = 1500; updatePomoUI(); liveChannel?.send({type:'broadcast',event:'pomo',payload:{running:false,sec:1500}}); }
+function syncPomoRemote(p){ pomoSec = p.sec; updatePomoUI(); if(p.running && !pomoTimer) togglePomo(); if(!p.running && pomoTimer){ clearInterval(pomoTimer); pomoTimer=null; } }
+function toggleLofi(){
+  const btn = document.getElementById('lofiBtn');
+  if(lofiNode){ lofiCtx.close(); lofiCtx = null; lofiNode = null; btn.textContent = '🌧️ Lofi'; return; }
+  lofiCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const buf = lofiCtx.createBuffer(1, lofiCtx.sampleRate * 2, lofiCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  let last = 0; for(let i=0;i<d.length;i++){ const w = Math.random()*2-1; d[i] = (last + 0.02*w)/1.02; last = d[i]; d[i] *= 0.25; }
+  lofiNode = lofiCtx.createBufferSource(); lofiNode.buffer = buf; lofiNode.loop = true;
+  lofiNode.connect(lofiCtx.destination); lofiNode.start();
+  btn.textContent = '🔇 Lofi Kapat';
+}
+
+function setGrade(g){
+  activeGrade = g;
+  document.querySelectorAll('#gradeTabs button').forEach(b => b.classList.toggle('primary', b.dataset.grade === g));
+  renderMaterials();
+}
+function previewUploadFile(inp){
+  const f = inp.files[0];
+  document.getElementById('uploadFileName').textContent = f ? `Seçili dosya: ${f.name} (${Math.round(f.size/1024)} KB)` : '';
+}
+
+async function fetchMaterials(){
+  if(!sb || !S.activeRoom) return;
+  const { data } = await sb.from('materials').select('*').eq('room_code', S.activeRoom).order('created_at', { ascending: false });
+  materials = data || [];
+  renderMaterials();
+  populateTopicSelectors();
+}
+
+function populateTopicSelectors(){
+  const active = materials.filter(m => !m.deleted_at);
+  const keys = [...new Set(active.map(m => `${m.course_name} || ${m.topic_name}`))];
+  const opts = keys.map(k => `<option value="${esc(k)}">${esc(k.replace(' || ', ' → '))}</option>`).join('') || '<option value="">Önce not yükle</option>';
+  document.getElementById('aiTopicSelect').innerHTML = opts;
+  document.getElementById('examTopicSelect').innerHTML = opts;
+}
+
+function renderMaterials(){
+  const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+  const term = document.getElementById('termFilter').value;
+  const list = materials.filter(m => {
+    if(m.deleted_at) return false;
+    if(q) return `${m.grade} ${m.course_name} ${m.topic_name} ${m.title} ${m.content_text}`.toLowerCase().includes(q);
+    if(m.grade !== activeGrade) return false;
+    if(term !== 'Tümü' && m.term !== term) return false;
+    return true;
+  });
+  document.getElementById('matCountLabel').textContent = list.length + ' kayıt';
+  const box = document.getElementById('materialsList');
+  const isOwner = currentRoomObj?.owner_id === S.userId;
+  box.innerHTML = list.map(m => {
+    const canDel = isOwner || m.uploaded_by === S.userId;
+    const badge = m.item_type==='exam'?'📑 Çıkmış':m.item_type==='formula'?'📐 Formül':m.item_type==='board'?'🖍️ Tahta':'📝 Not';
+    return `<div class="item-card">
+      <div class="between">
+        <span class="tag">${badge} · ${esc(m.grade)} · ${esc(m.term)}</span>
+        ${canDel ? `<button class="btn sm err" onclick="softDeleteMaterial('${m.id}')">🗑️</button>` : ''}
+      </div>
+      <strong>${esc(m.course_name)} → ${esc(m.topic_name)}</strong>
+      <div style="font-size:13px;font-weight:600">${esc(m.title)}</div>
+      ${m.content_text ? `<div class="muted" style="max-height:90px;overflow:auto">${mdToHtml(m.content_text)}</div>` : ''}
+      ${m.file_url ? `<a href="${esc(m.file_url)}" target="_blank" class="btn sm primary" style="width:fit-content">📎 ${esc(m.file_name || 'Dosyayı Aç')}</a>` : ''}
+      <span class="muted" style="font-size:11px">Yükleyen: ${esc(m.uploader_name)}</span>
+    </div>`;
+  }).join('') || '<div class="muted">Bu filtrede henüz içerik yok. Yukarıdan not, fotoğraf veya çıkmış soru yükleyebilirsin.</div>';
+  renderMath(box);
+}
+
+async function uploadMaterial(){
+  if(!sb || !S.activeRoom){ toast('Önce bir odaya katıl.'); return; }
+  const course = document.getElementById('matCourse').value.trim();
+  const topic = document.getElementById('matTopic').value.trim();
+  const title = document.getElementById('matTitle').value.trim() || topic;
+  const content = document.getElementById('matText').value.trim();
+  const term = document.getElementById('matTerm').value;
+  const itemType = document.getElementById('matType').value;
+  const fileInp = document.getElementById('matFile');
+  const file = fileInp.files[0];
+  if(!course || !topic){ toast('Ders adı ve konu adı gerekli.'); return; }
+
+  let fileUrl = null, fileName = file ? file.name : `${title}.txt`;
+  if(file){
+    const path = `${S.activeRoom}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+    const { error: upErr } = await sb.storage.from('room-files').upload(path, file);
+    if(upErr){ toast('❌ Dosya yükleme hatası: ' + upErr.message); return; }
+    fileUrl = sb.storage.from('room-files').getPublicUrl(path).data.publicUrl;
+  }
+  const { error } = await sb.from('materials').insert({
+    room_code: S.activeRoom, grade: activeGrade, term, course_name: course, topic_name: topic,
+    item_type: itemType, title, content_text: content, file_url: fileUrl, file_name: fileName,
+    uploaded_by: S.userId, uploader_name: S.displayName
+  });
+  if(error){ toast('❌ Kayıt hatası: ' + error.message); return; }
+  await sb.from('notifications').insert({
+    room_code: S.activeRoom, actor_name: S.displayName,
+    folder_path: `${activeGrade} → ${course} → ${topic}`, file_name: fileName
+  });
+  addPoints(15);
+  document.getElementById('matTitle').value = '';
+  document.getElementById('matText').value = '';
+  fileInp.value = ''; document.getElementById('uploadFileName').textContent = '';
+  toast('✅ Yüklendi ve tüm odaya bildirim gönderildi!');
+}
+
+async function softDeleteMaterial(id){
+  if(!sb) return;
+  await sb.from('materials').update({ deleted_at: new Date().toISOString() }).eq('id', id);
+  toast('🗑️ 7 Günlük Çöp Kutusuna taşındı.');
+}
+
+function openTrashModal(){
+  const weekAgo = Date.now() - 7*86400000;
+  const trashed = materials.filter(m => m.deleted_at && new Date(m.deleted_at).getTime() > weekAgo);
+  openModal(`
+    <h3>🗑️ 7 Günlük Çöp Kutusu</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+      ${trashed.map(m => `<div class="item-card between">
+        <div><b>${esc(m.course_name)} → ${esc(m.title)}</b><div class="muted">${esc(m.uploader_name)}</div></div>
+        <button class="btn ok sm" onclick="restoreMaterial('${m.id}')">♻️ Geri Al</button>
+      </div>`).join('') || '<p class="muted">Çöp kutusu boş.</p>'}
+    </div>
+  `);
+}
+async function restoreMaterial(id){
+  await sb.from('materials').update({ deleted_at: null }).eq('id', id);
+  closeModal(); toast('♻️ Dosya geri yüklendi!');
+}
+
+async function fetchNotifications(){
+  if(!sb || !S.activeRoom) return;
+  const { data } = await sb.from('notifications').select('*').eq('room_code', S.activeRoom).order('created_at', { ascending: false }).limit(30);
+  notifications = data || [];
+}
+function updateNotifBadge(){
+  const b = document.getElementById('notifCount');
+  b.textContent = unreadNotifs; b.style.display = unreadNotifs > 0 ? 'inline-block' : 'none';
+}
+function openNotifications(){
+  unreadNotifs = 0; updateNotifBadge();
+  openModal(`
+    <h3>🔔 Klasör & Dosya Bildirimleri</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+      ${notifications.map(n => `<div class="item-card">
+        <div><b>${esc(n.actor_name)}</b>, <i>${esc(n.folder_path)}</i> klasörüne <b>${esc(n.file_name)}</b> dosyasını yükledi.</div>
+        <span class="muted" style="font-size:11px">${new Date(n.created_at).toLocaleString('tr-TR')}</span>
+      </div>`).join('') || '<p class="muted">Henüz bildirim yok.</p>'}
+    </div>
+  `);
+}
+function requestNotifPerm(){
+  if(!('Notification' in window)){ toast('Bu tarayıcı bildirim desteklemiyor.'); return; }
+  Notification.requestPermission().then(p => toast(p==='granted' ? '🔔 Bildirim izni verildi!' : 'Bildirim izni reddedildi.'));
+}
+
+function langInstruction(){
+  if(S.lang === 'en') return 'Respond entirely in academic English suitable for a Mathematics undergraduate program. Use LaTeX ($...$ and $$...$$) for all math formulas.';
+  if(S.lang === 'bilingual') return 'Explain concepts fluently in Turkish, ALWAYS giving key mathematical terms and theorem names with their English equivalents in parentheses (e.g. Süreklilik (Continuity)). Write exam questions in English, with Turkish hints/explanations. Use LaTeX ($...$ and $$...$$).';
+  return 'Yanıtı tamamen anlaşılır Türkçe olarak ver, matematiksel ifadeleri LaTeX ($...$ ve $$...$$) ile yaz.';
+}
+
+async function fileToBase64(file){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+
+async function callGemini(prompt, imageFile = null){
+  if(!S.geminiKey){
+    openSettings();
+    toast('⚠️ Yapay zekâ için Ayarlar kısmına ücretsiz Gemini API anahtarını (AIza...) gir.');
+    throw new Error('NO_KEY');
+  }
+  const parts = [{ text: langInstruction() + '\n\n' + prompt }];
+  if(imageFile){
+    const b64 = await fileToBase64(imageFile);
+    parts.push({ inline_data: { mime_type: imageFile.type || 'image/jpeg', data: b64 } });
+  }
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  for(const model of models){
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(S.geminiKey)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts }] })
+    });
+    if(resp.ok){
+      const json = await resp.json();
+      return json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+  }
+  throw new Error('Gemini API yanıt vermedi. API anahtarını kontrol et.');
+}
+
+async function ocrImageToNote(){
+  const f = document.getElementById('matFile').files[0];
+  if(!f || !f.type.startsWith('image/')){ toast('Önce bir defter/tahta fotoğrafı seç.'); return; }
+  toast('📸 Fotoğraf okunuyor...');
+  try {
+    const out = await callGemini('Bu defter/tahta fotoğrafındaki tüm ders notlarını ve matematik formüllerini temiz metin ve LaTeX ($...$) formatında eksiksiz çıkar.', f);
+    document.getElementById('matText').value = out;
+    toast('✅ Fotoğraf metne çevrildi! Şimdi Yükle butonuna basabilirsin.');
+  } catch(e){ if(e.message!=='NO_KEY') toast('❌ ' + e.message); }
+}
+
+function getSelectedTopicMaterials(selectId){
+  const val = document.getElementById(selectId).value;
+  if(!val) return { course:'', topic:'', items:[] };
+  const [course, topic] = val.split(' || ');
+  const items = materials.filter(m => !m.deleted_at && m.course_name === course && m.topic_name === topic);
+  return { course, topic, items };
+}
+
+async function aiMergeTopic(){
+  const { course, topic, items } = getSelectedTopicMaterials('aiTopicSelect');
+  if(!items.length){ toast('Önce bu konuya en az bir not yükle.'); return; }
+  const outEl = document.getElementById('aiMergeOutput');
+  outEl.innerHTML = '⏳ Arkadaşlarının notları birleştiriliyor...';
+  const bundle = items.map(m => `[${m.uploader_name} - ${m.title}]: ${m.content_text}`).join('\n---\n');
+  try {
+    const res = await callGemini(`Ders: ${course}, Konu: ${topic}.\nAşağıda aynı konuya ait farklı arkadaşların notları var. Başka konulara sapmadan:\n1) Herkesin notundan önemli detayları ve farklı örnekleri harmanlayarak eksiksiz, detaylı bir konu anlatımı oluştur.\n2) "Eksik Not Dedektifi" başlığı altında kimlerin notunda nelerin eksik kaldığını kısaca belirt.\n3) "Bu Konuya Nasıl Çalışmalısın?" başlığı altında somut çalışma planı ve tuzak noktalar ver.\n\nNOTLAR:\n${bundle}`);
+    mergedNotesCache = res;
+    outEl.innerHTML = mdToHtml(res);
+    renderMath(outEl);
+    addPoints(10);
+  } catch(e){ outEl.textContent = e.message==='NO_KEY' ? 'Ayarlardan Gemini API anahtarını ekle.' : 'Hata: ' + e.message; }
+}
+
+async function askTopicAssistant(e){
+  e.preventDefault();
+  const q = document.getElementById('aiAskInput').value.trim();
+  if(!q) return;
+  const { course, topic, items } = getSelectedTopicMaterials('aiTopicSelect');
+  const outEl = document.getElementById('aiMergeOutput');
+  document.getElementById('aiAskInput').value = '';
+  outEl.innerHTML += `<hr style="border-color:var(--border)"><b>Sen:</b> ${esc(q)}<br><i>⏳ Düşünüyor...</i>`;
+  try {
+    const ctx = mergedNotesCache || items.map(m => m.content_text).join('\n');
+    const res = await callGemini(`Ders: ${course}, Konu: ${topic}. Bağlam notları:\n${ctx}\n\nÖğrencinin sorusu: ${q}\nAdım adım, net ve öğretici cevapla.`);
+    outEl.innerHTML = outEl.innerHTML.replace('<i>⏳ Düşünüyor...</i>', mdToHtml(res));
+    renderMath(outEl);
+    outEl.scrollTop = outEl.scrollHeight;
+  } catch(err){ toast('❌ ' + err.message); }
+}
+
+async function aiGenerateFromPastExams(){
+  const { course, topic, items } = getSelectedTopicMaterials('aiTopicSelect');
+  const exams = items.filter(m => m.item_type === 'exam');
+  const pool = exams.length ? exams : items;
+  if(!pool.length){ toast('Önce not veya çıkmış soru ekle.'); return; }
+  const outEl = document.getElementById('aiMergeOutput');
+  outEl.innerHTML = '⏳ Hocanın soru tarzı analiz ediliyor...';
+  try {
+    const res = await callGemini(`Ders: ${course}, Konu: ${topic}. Aşağıdaki çıkmış soruların/notların tarzını ve zorluğunu analiz edip hocanın tarzında 5 YENİ sınav sorusu ve kısa çözüm yolları üret:\n${pool.map(x=>x.content_text).join('\n')}`);
+    outEl.innerHTML = mdToHtml(res); renderMath(outEl);
+  } catch(e){ if(e.message!=='NO_KEY') toast('❌ ' + e.message); }
+}
+
+async function aiExtractFormulas(){
+  const { course, topic, items } = getSelectedTopicMaterials('aiTopicSelect');
+  if(!items.length) return;
+  const outEl = document.getElementById('aiMergeOutput');
+  outEl.innerHTML = '⏳ Formüller çıkarılıyor...';
+  try {
+    const res = await callGemini(`Ders: ${course}, Konu: ${topic}. Bu notlardaki tüm kritik formül ve teoremleri madde madde LaTeX ile listele:\n${items.map(x=>x.content_text).join('\n')}`);
+    outEl.innerHTML = mdToHtml(res); renderMath(outEl);
+    if(sb && S.activeRoom){
+      await sb.from('materials').insert({
+        room_code: S.activeRoom, grade: activeGrade, term: 'Güz', course_name: course, topic_name: topic,
+        item_type: 'formula', title: `${topic} Formül Kartı`, content_text: res, uploaded_by: S.userId, uploader_name: 'AI Asistan'
+      });
+      toast('📐 Formüller Ortak Kütüphaneye de kaydedildi!');
+    }
+  } catch(e){ if(e.message!=='NO_KEY') toast('❌ ' + e.message); }
+}
+
+async function startAiExam(){
+  const { course, topic, items } = getSelectedTopicMaterials('examTopicSelect');
+  const mode = document.getElementById('examMode').value;
+  const arena = document.getElementById('examArena');
+  arena.innerHTML = '⏳ Sınav soruları hazırlanıyor...';
+  const ctx = items.map(m => m.content_text).join('\n') || `${course} ${topic}`;
+  try {
+    const raw = await callGemini(`Ders: ${course || 'Matematik'}, Konu: ${topic || 'Genel'}, Seviye: ${mode.toUpperCase()}.\nAşağıdaki notlara göre 4 adet çoktan seçmeli soru üret. YALNIZCA geçerli bir JSON dizisi döndür (markdown bloğu bile olmadan):\n[{"q":"soru metni","options":["A) ...","B) ...","C) ...","D) ..."],"answer":0,"explain":"kısa çözüm açıklaması"}]\n\nNotlar:\n${ctx}`);
+    const match = raw.match(/\[[\s\S]*\]/);
+    const qs = JSON.parse(match ? match[0] : raw);
+    currentExam = { questions: qs, idx: 0, wrongQueue: [], course, topic };
+    renderExamQuestion();
+  } catch(e){ arena.textContent = e.message==='NO_KEY' ? 'Ayarlardan Gemini API anahtarını gir.' : 'Soru üretilemedi, tekrar dene: ' + e.message; }
+}
+
+function renderExamQuestion(){
+  const arena = document.getElementById('examArena');
+  if(currentExam.idx >= currentExam.questions.length){
+    if(currentExam.wrongQueue.length){
+      toast('🔁 Yanlış yaptığın sorular tekrar soruluyor!');
+      currentExam.questions = currentExam.wrongQueue;
+      currentExam.wrongQueue = []; currentExam.idx = 0;
+    } else {
+      arena.innerHTML = `<h3>🎉 Tebrikler! Konu Kilidi Açıldı!</h3><p>Tüm soruları doğru çözdün (+25 puan). GANO konu takip tikin otomatik güncellendi.</p>`;
+      addPoints(25);
+      autoCheckGanoTopic(currentExam.course, currentExam.topic);
+      return;
+    }
+  }
+  const q = currentExam.questions[currentExam.idx];
+  arena.innerHTML = `
+    <div class="muted">Soru ${currentExam.idx + 1} / ${currentExam.questions.length}</div>
+    <div style="font-weight:700;margin:8px 0">${mdToHtml(q.q)}</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      ${q.options.map((opt, i) => `<button class="btn" style="justify-content:flex-start;text-align:left" onclick="answerExam(${i})">${mdToHtml(opt)}</button>`).join('')}
+    </div>
+    <div id="examFeedback" style="margin-top:8px"></div>
+  `;
+  renderMath(arena);
+}
+
+function answerExam(choice){
+  const q = currentExam.questions[currentExam.idx];
+  const fb = document.getElementById('examFeedback');
+  if(choice === q.answer){
+    fb.innerHTML = `<div style="color:var(--ok);font-weight:700">✅ Doğru! ${mdToHtml(q.explain || '')}</div><button class="btn ok sm" style="margin-top:6px" onclick="currentExam.idx++;renderExamQuestion()">Sonraki Soru ▶</button>`;
+  } else {
+    currentExam.wrongQueue.push(q);
+    S.mistakes.unshift({ course: currentExam.course, topic: currentExam.topic, q: q.q, explain: q.explain, correct: q.options[q.answer] });
+    S.mistakes = S.mistakes.slice(0, 40); saveS(); renderMistakes();
+    fb.innerHTML = `<div style="color:var(--err);font-weight:700">❌ Yanlış! Hata defterine eklendi ve tekrar karşına çıkacak.</div><div class="muted" style="margin-top:4px">Doğru cevap: <b>${esc(q.options[q.answer])}</b> — ${mdToHtml(q.explain || '')}</div><button class="btn warn sm" style="margin-top:6px" onclick="currentExam.idx++;renderExamQuestion()">Devam Et ▶</button>`;
+  }
+  renderMath(fb);
+}
+
+function renderMistakes(){
+  const box = document.getElementById('mistakesList');
+  box.innerHTML = S.mistakes.map(m => `<div class="item-card">
+    <span class="tag">${esc(m.course || 'Genel')} → ${esc(m.topic || '')}</span>
+    <div style="font-size:12.5px;font-weight:600">${mdToHtml(m.q)}</div>
+    <div class="muted">Doğru: <b>${esc(m.correct)}</b> · ${mdToHtml(m.explain || '')}</div>
+  </div>`).join('') || '<span class="muted">Henüz yanlış yaptığın soru yok. Harika gidiyorsun!</span>';
+  renderMath(box);
+}
+function clearMistakes(){ S.mistakes = []; saveS(); renderMistakes(); }
+
+function setCoachMode(m){
+  coachMode = m;
+  document.getElementById('coachInput').placeholder = m === 'proof'
+    ? 'Teoremin ispat adımlarını sırayla yaz (veya fotoğrafını ekle)...'
+    : 'Konuyu hiç bilmeyen bir arkadaşına anlatır gibi kendi cümlelerinle anlat...';
+  toast(m === 'proof' ? '📐 İspat Kontrolü modu aktif' : '🗣️ Feynman modu aktif');
+}
+async function runCoachCheck(){
+  const th = document.getElementById('coachTheorem').value.trim();
+  const txt = document.getElementById('coachInput').value.trim();
+  const photo = document.getElementById('proofPhoto').files[0];
+  const out = document.getElementById('coachOutput');
+  out.innerHTML = '⏳ İnceleniyor...';
+  try {
+    const prompt = coachMode === 'proof'
+      ? `Matematik profesörü gibi davran. Teorem: "${th}". Öğrencinin ispatı: "${txt}". Mantık boşluklarını, eksik varsayımları ve doğru adımları tek tek göster; gerekiyorsa düzeltilmiş ispatı ver.`
+      : `Feynman tekniği uyguluyoruz. Konuyu hiç bilmeyen meraklı bir arkadaş rolündesin. Konu: "${th}". Kullanıcının anlatımı: "${txt}". Eksik veya yüzeysel kalan yerlerden 2 ters köşe soru sor ve anlatımı 10 üzerinden puanla.`;
+    const res = await callGemini(prompt, photo || null);
+    out.innerHTML = mdToHtml(res); renderMath(out); addPoints(12);
+  } catch(e){ out.textContent = e.message; }
+}
+async function runEmergencySummary(){
+  const { course } = getSelectedTopicMaterials('examTopicSelect');
+  const out = document.getElementById('coachOutput');
+  out.innerHTML = '⏳ Son gece acil özeti hazırlanıyor...';
+  try {
+    const courseMats = materials.filter(m => !m.deleted_at && (!course || m.course_name === course));
+    const res = await callGemini(`SON GECE ACİL ÖZET MODU (${course || 'Tüm Dersler'}): Sadece en kritik formülleri, teoremleri ve sınavda en çok hata yapılan noktaları tek sayfada hızlı okunacak şekilde özetle:\n${courseMats.map(m=>m.title+': '+m.content_text).join('\n')}`);
+    out.innerHTML = mdToHtml(res); renderMath(out);
+  } catch(e){ out.textContent = e.message; }
+}
+
+async function generateFlashcards(){
+  const { course, topic, items } = getSelectedTopicMaterials('examTopicSelect');
+  try {
+    const raw = await callGemini(`Ders: ${course}, Konu: ${topic}. 6 adet flashcard (ön yüz soru/kavram, arka yüz net tanım/formül) üret. YALNIZCA JSON dizisi döndür: [{"front":"...","back":"..."}]\nNotlar:\n${items.map(m=>m.content_text).join('\n')}`);
+    const match = raw.match(/\[[\s\S]*\]/);
+    S.flashcards = JSON.parse(match ? match[0] : raw);
+    fcIdx = 0; fcFlipped = false; saveS(); renderFlashcard();
+  } catch(e){ if(e.message!=='NO_KEY') toast('❌ ' + e.message); }
+}
+function renderFlashcard(){
+  const el = document.getElementById('fcCard');
+  if(!S.flashcards.length){ el.textContent = 'Henüz kart yok. Yukarıdan AI Kart Üret butonuna bas.'; document.getElementById('fcCounter').textContent='0 / 0'; return; }
+  const c = S.flashcards[fcIdx];
+  el.innerHTML = `<span class="tag" style="margin-bottom:8px">${fcFlipped ? 'CEVAP / FORMÜL' : 'KAVRAM / SORU (Çevirmek için tıkla)'}</span><div>${mdToHtml(fcFlipped ? c.back : c.front)}</div>`;
+  renderMath(el);
+  document.getElementById('fcCounter').textContent = `${fcIdx+1} / ${S.flashcards.length}`;
+}
+function flipFlashcard(){ if(!S.flashcards.length) return; fcFlipped = !fcFlipped; renderFlashcard(); }
+function navFlashcard(d){ if(!S.flashcards.length) return; fcIdx = (fcIdx + d + S.flashcards.length) % S.flashcards.length; fcFlipped = false; renderFlashcard(); }
+
+const GRADE_PTS = { AA:4.0, BA:3.5, BB:3.0, CB:2.5, CC:2.0, DC:1.5, DD:1.0, FD:0.5, FF:0.0 };
+function saveGanoBase(){
+  S.gano.prevGano = parseFloat(document.getElementById('prevGano').value) || 0;
+  S.gano.prevCredits = parseFloat(document.getElementById('prevCredits').value) || 0;
+  saveS(); calcGano();
+}
+function addGanoCourse(preset){
+  S.gano.courses.push(Object.assign({
+    id: 'c_' + Date.now() + Math.random().toString(36).slice(2,5),
+    name: 'Yeni Ders', gradeLevel: '2. Sınıf', credit: 3, akts: 5, letter: 'BB',
+    vizeW: 40, quizW: 0, finalW: 60, vizeScore: 60, quizScore: 0, targetAvg: 60,
+    topics: [{ name:'Vize Konuları', done:false }, { name:'Final Konuları', done:false }]
+  }, preset || {}));
+  saveS(); renderGano();
+}
+function autoCheckGanoTopic(course, topic){
+  const c = S.gano.courses.find(x => x.name.toLowerCase() === (course||'').toLowerCase());
+  if(!c) return;
+  const t = c.topics.find(x => x.name.toLowerCase().includes((topic||'').toLowerCase()));
+  if(t) t.done = true; else if(topic) c.topics.push({ name: topic, done: true });
+  saveS();
+}
+function renderGano(){
+  document.getElementById('prevGano').value = S.gano.prevGano || '';
+  document.getElementById('prevCredits').value = S.gano.prevCredits || '';
+  const box = document.getElementById('ganoCoursesList');
+  box.innerHTML = S.gano.courses.map((c, idx) => {
+    const needFinal = c.finalW > 0 ? Math.ceil(((c.targetAvg||60) - (c.vizeScore||0)*(c.vizeW/100) - (c.quizScore||0)*(c.quizW/100)) / (c.finalW/100)) : 0;
+    return `<div class="item-card">
+      <div class="between">
+        <div class="row" style="flex:1">
+          <input value="${esc(c.name)}" style="font-weight:700;min-width:150px;flex:1" onchange="S.gano.courses[${idx}].name=this.value;saveS()" />
+          <label class="muted">Kr:<input type="number" style="width:58px" value="${c.credit}" onchange="S.gano.courses[${idx}].credit=+this.value;saveS();calcGano()" /></label>
+          <label class="muted">AKTS:<input type="number" style="width:58px" value="${c.akts}" onchange="S.gano.courses[${idx}].akts=+this.value;saveS();calcGano()" /></label>
+          <select onchange="S.gano.courses[${idx}].letter=this.value;saveS();calcGano()">
+            ${Object.keys(GRADE_PTS).map(g => `<option value="${g}" ${c.letter===g?'selected':''}>${g} (${GRADE_PTS[g].toFixed(1)})</option>`).join('')}
+          </select>
+        </div>
+        <button class="btn sm err" onclick="S.gano.courses.splice(${idx},1);saveS();renderGano()">Sil</button>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span>Vize %<input type="number" style="width:50px" value="${c.vizeW}" onchange="S.gano.courses[${idx}].vizeW=+this.value;saveS();renderGano()"> Not:<input type="number" style="width:54px" value="${c.vizeScore}" onchange="S.gano.courses[${idx}].vizeScore=+this.value;saveS();renderGano()"></span>
+        <span>Quiz %<input type="number" style="width:50px" value="${c.quizW}" onchange="S.gano.courses[${idx}].quizW=+this.value;saveS();renderGano()"> Not:<input type="number" style="width:54px" value="${c.quizScore}" onchange="S.gano.courses[${idx}].quizScore=+this.value;saveS();renderGano()"></span>
+        <span>Final %<input type="number" style="width:50px" value="${c.finalW}" onchange="S.gano.courses[${idx}].finalW=+this.value;saveS();renderGano()"></span>
+        <span>Hedef Ort:<input type="number" style="width:54px" value="${c.targetAvg||60}" onchange="S.gano.courses[${idx}].targetAvg=+this.value;saveS();renderGano()"></span>
+        <span class="tag">Finalde gereken: ${needFinal > 100 ? '100+ ⚠️' : Math.max(0, needFinal)}</span>
+      </div>
+      <div class="row" style="margin-top:4px">
+        ${(c.topics||[]).map((t, ti) => `<label class="pill" style="font-size:11.5px"><input type="checkbox" ${t.done?'checked':''} onchange="S.gano.courses[${idx}].topics[${ti}].done=this.checked;saveS()" /> ${esc(t.name)}</label>`).join('')}
+        <button class="btn sm" onclick="const n=prompt('Konu adı?');if(n){S.gano.courses[${idx}].topics.push({name:n,done:false});saveS();renderGano();}">+ Konu Ekle</button>
+      </div>
+    </div>`;
+  }).join('') || '<p class="muted">Transkript yükle veya "+ Manuel Ders Ekle" butonuna basarak derslerini ekle.</p>';
+  calcGano();
+}
+
+function calcGano(){
+  let totalCred = S.gano.prevCredits || 0;
+  let totalWeighted = (S.gano.prevGano || 0) * totalCred;
+  let totalAkts = 0;
+  S.gano.courses.forEach(c => {
+    const cr = Number(c.credit) || 0;
+    totalCred += cr;
+    totalWeighted += cr * (GRADE_PTS[c.letter] ?? 0);
+    totalAkts += Number(c.akts) || 0;
+  });
+  const gano = totalCred > 0 ? totalWeighted / totalCred : 0;
+  document.getElementById('calcGanoVal').textContent = gano.toFixed(2);
+  document.getElementById('calcAktsVal').textContent = totalAkts + ' AKTS';
+  document.getElementById('ganoBar').style.width = Math.min(100, (gano / 4) * 100) + '%';
+  document.getElementById('ganoStatusTxt').textContent = gano >= 1.80 ? '✅ 1.80 barajının üstündesin!' : `⚠️ 1.80 barajına ${(1.80 - gano).toFixed(2)} puan kaldı`;
+}
+
+async function parseTranscript(inp){
+  const f = inp.files[0]; if(!f) return;
+  toast('🔒 Transkript analiz ediliyor (TC/Öğrenci No gizlenir)...');
+  try {
+    let rawRes = '';
+    if(f.type === 'application/pdf' && window.pdfjsLib){
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+      let text = '';
+      for(let i=1;i<=Math.min(pdf.numPages, 6);i++){
+        const p = await pdf.getPage(i);
+        const c = await p.getTextContent();
+        text += c.items.map(it => it.str).join(' ') + '\n';
+      }
+      text = text.replace(/\b\d{10,11}\b/g, '[GIZLI]');
+      rawRes = await callGemini(`Bu üniversite transkript metninden dersleri çıkar. Kişisel bilgileri yoksay. YALNIZCA geçerli JSON döndür:\n{"prevGano":0,"prevCredits":0,"courses":[{"name":"Ders Adı","credit":3,"akts":5,"letter":"BB"}]}\n\nMETİN:\n${text.slice(0,12000)}`);
+    } else {
+      rawRes = await callGemini(`Bu transkript görüntüsünden sadece ders adı, kredi, AKTS ve harf notlarını çıkar (kimlik bilgilerini yoksay). YALNIZCA geçerli JSON döndür:\n{"prevGano":0,"prevCredits":0,"courses":[{"name":"Ders Adı","credit":3,"akts":5,"letter":"BB"}]}`, f);
+    }
+    const match = rawRes.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(match ? match[0] : rawRes);
+    if(parsed.prevGano) S.gano.prevGano = parsed.prevGano;
+    if(parsed.prevCredits) S.gano.prevCredits = parsed.prevCredits;
+    (parsed.courses || []).forEach(c => addGanoCourse({ name: c.name, credit: c.credit||3, akts: c.akts||5, letter: GRADE_PTS[c.letter]!==undefined ? c.letter : 'BB' }));
+    saveS(); renderGano();
+    toast(`✅ ${(parsed.courses||[]).length} ders transkriptten aktarıldı!`);
+  } catch(e){ if(e.message!=='NO_KEY') toast('❌ Transkript okunamadı: ' + e.message); }
+}
+
+async function fetchCalendar(){
+  if(!sb || !S.activeRoom) return;
+  const { data } = await sb.from('calendar_events').select('*').eq('room_code', S.activeRoom).order('due_date', { ascending: true });
+  const box = document.getElementById('calendarList');
+  box.innerHTML = (data || []).map(ev => {
+    const days = Math.ceil((new Date(ev.due_date) - new Date()) / 86400000);
+    const badge = days < 0 ? 'Geçti' : days === 0 ? 'BUGÜN!' : `${days} gün kaldı`;
+    return `<div class="item-card between">
+      <div><strong>${esc(ev.title)}</strong> <span class="tag">${esc(ev.event_type)}</span><div class="muted">${ev.due_date}</div></div>
+      <div class="row"><span class="tag">${badge}</span><button class="btn sm err" onclick="delCalEvent('${ev.id}')">×</button></div>
+    </div>`;
+  }).join('') || '<span class="muted">Yaklaşan sınav/ödev yok.</span>';
+}
+async function addCalendarEvent(e){
+  e.preventDefault();
+  if(!sb || !S.activeRoom) return;
+  await sb.from('calendar_events').insert({
+    room_code: S.activeRoom, title: document.getElementById('calTitle').value.trim(),
+    event_type: document.getElementById('calType').value, due_date: document.getElementById('calDate').value, created_by: S.userId
+  });
+  document.getElementById('calTitle').value = '';
+  toast('📅 Takvime eklendi!');
+}
+async function delCalEvent(id){ if(sb) await sb.from('calendar_events').delete().eq('id', id); }
+
+function openSettings(){
+  openModal(`
+    <h3>⚙️ Uygulama Ayarları</h3>
+    <div class="item-card" style="margin-bottom:10px">
+      <h4>🤖 Gemini API Anahtarı (Ücretsiz)</h4>
+      <p class="muted">aistudio.google.com üzerinden aldığın <code>AIza...</code> anahtarını buraya yapıştır. Sadece kendi cihazında saklanır, GitHub'a gitmez.</p>
+      <input id="apiKeyInput" type="password" style="width:100%" value="${esc(S.geminiKey)}" placeholder="AIzaSy..." />
+      <button class="btn primary sm" style="margin-top:8px" onclick="S.geminiKey=document.getElementById('apiKeyInput').value.trim();saveS();closeModal();toast('✅ Gemini API anahtarı kaydedildi!')">Kaydet</button>
+    </div>
+    <div class="muted">Bağlantı: ${sb ? '🟢 Supabase Canlı' : '🟠 config.js bekleniyor'} · PWA Hazır</div>
+  `);
+}
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mathroom-yedek.json'; a.click();
+}
+function importBackup(inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { S = Object.assign({}, defaultState, JSON.parse(r.result)); saveS(); location.reload(); } catch(e){ toast('Geçersiz yedek dosyası.'); } };
+  r.readAsText(f);
+}
+function toggleTheme(){
+  S.lightTheme = !S.lightTheme; saveS();
+  document.body.classList.toggle('light', S.lightTheme);
+  document.getElementById('themeBtn').textContent = S.lightTheme ? '☀️' : '🌙';
+}
+function setBgEffect(v){ S.bgEffect = v; saveS(); }
+
+const bgC = document.getElementById('bgCanvas'), bgX = bgC.getContext('2d');
+const SYMS = ['∫','∑','π','∞','∂','λ','θ','∀','∃','√','Δ','ℝ','ℂ'];
+let pts = [], mouse = { x:-999, y:-999 };
+function initBg(){
+  bgC.width = innerWidth; bgC.height = innerHeight;
+  pts = Array.from({ length: 42 }, () => ({
+    x: Math.random()*bgC.width, y: Math.random()*bgC.height,
+    vx: (Math.random()-.5)*0.6, vy: (Math.random()-.5)*0.6,
+    sym: SYMS[Math.floor(Math.random()*SYMS.length)], sz: 12 + Math.random()*12
+  }));
+}
+window.addEventListener('resize', () => { initBg(); resizeBoard(); });
+window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+function animBg(){
+  bgX.clearRect(0, 0, bgC.width, bgC.height);
+  if(S.bgEffect !== 'focus'){
+    const pal = S.bgEffect === 'matrix' ? ['#10b981','#22c55e'] : S.bgEffect === 'nebula' ? ['#f43f5e','#f59e0b'] : ['#6366f1','#22d3ee'];
+    const g = bgX.createRadialGradient(bgC.width*.25, bgC.height*.2, 40, bgC.width*.5, bgC.height*.5, Math.max(bgC.width, bgC.height));
+    g.addColorStop(0, pal[0] + '22'); g.addColorStop(1, 'transparent');
+    bgX.fillStyle = g; bgX.fillRect(0,0,bgC.width,bgC.height);
+    bgX.font = '600 15px monospace';
+    for(let i=0;i<pts.length;i++){
+      const p = pts[i];
+      p.x += p.vx; p.y += S.bgEffect === 'matrix' ? Math.abs(p.vy)+0.6 : p.vy;
+      if(p.x<0) p.x=bgC.width; if(p.x>bgC.width) p.x=0;
+      if(p.y<0) p.y=bgC.height; if(p.y>bgC.height) p.y=0;
+      const md = Math.hypot(p.x-mouse.x, p.y-mouse.y);
+      if(md < 120){ p.x += (p.x-mouse.x)*0.02; p.y += (p.y-mouse.y)*0.02; }
+      bgX.fillStyle = pal[i%2] + '55';
+      bgX.fillText(p.sym, p.x, p.y);
+      for(let j=i+1;j<pts.length;j++){
+        const q = pts[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+        if(d < 110){ bgX.strokeStyle = pal[0] + '22'; bgX.beginPath(); bgX.moveTo(p.x,p.y); bgX.lineTo(q.x,q.y); bgX.stroke(); }
+      }
+    }
+  }
+  requestAnimationFrame(animBg);
+}
+
+document.body.classList.toggle('light', S.lightTheme);
+document.getElementById('themeBtn').textContent = S.lightTheme ? '☀️' : '🌙';
+document.getElementById('bgSelect').value = S.bgEffect;
+applyLang(); loadProfileUI(); initBg(); animBg(); resizeBoard(); initSupabase();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
