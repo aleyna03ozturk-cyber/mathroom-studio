@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MathRoom" />
+  <title>MathRoom Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --bg: #070b16; --surface: rgba(17,24,45,.82); --surface2: rgba(26,35,66,.88);
+      --border: rgba(148,163,184,.18); --text: #f1f5f9; --muted: #94a3b8;
+      --accent: #6366f1; --accent2: #22d3ee; --ok: #10b981; --warn: #f59e0b; --err: #ef4444;
+      --radius: 16px; --shadow: 0 12px 32px rgba(0,0,0,.35);
+    }
+    body.light {
+      --bg: #f1f5f9; --surface: rgba(255,255,255,.88); --surface2: rgba(241,245,249,.95);
+      --border: rgba(15,23,42,.12); --text: #0f172a; --muted: #475569;
+      --shadow: 0 10px 28px rgba(15,23,42,.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
+    #bgCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .app { position: relative; z-index: 1; display: grid; grid-template-columns: 68px 1fr; height: 100dvh; }
+    /* Room Rail */
+    .rail { background: rgba(9,13,28,.9); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 10px 6px; gap: 10px; overflow-y: auto; backdrop-filter: blur(14px); }
+    body.light .rail { background: rgba(226,232,240,.92); }
+    .room-btn { width: 46px; height: 46px; border-radius: 15px; border: 2px solid transparent; background: var(--surface2); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .2s; position: relative; flex-shrink: 0; }
+    .room-btn:hover { transform: translateY(-2px); border-color: var(--accent2); }
+    .room-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-color: #fff; box-shadow: 0 0 18px rgba(99,102,241,.55); }
+    .rail-sep { width: 32px; height: 1px; background: var(--border); margin: 2px 0; }
+    /* Main Column */
+    .main { display: flex; flex-direction: column; min-width: 0; height: 100dvh; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); flex-wrap: wrap; }
+    .top-left, .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 15px; background: linear-gradient(90deg, #818cf8, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .pill { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .pill:hover { border-color: var(--accent); }
+    .badge { background: var(--err); color: #fff; border-radius: 999px; font-size: 10px; padding: 1px 6px; font-weight: 700; }
+    .tabs { display: flex; gap: 6px; padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
+    .tab { border: 1px solid var(--border); background: var(--surface2); color: var(--muted); padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: .2s; }
+    .tab.active { background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(99,102,241,.4); }
+    .content { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .view { display: none; flex-direction: column; gap: 14px; }
+    .view.active { display: flex; }
+    /* Cards & Controls */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; backdrop-filter: blur(14px); box-shadow: var(--shadow); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    h3 { margin: 0 0 8px; font-size: 15px; }
+    h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--accent2); }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    input, select, textarea { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 13px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { width: 100%; resize: vertical; min-height: 70px; }
+    .btn { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: .15s; }
+    .btn:hover { border-color: var(--accent2); transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; border: none; }
+    .btn.ok { background: var(--ok); color: #fff; border: none; }
+    .btn.warn { background: var(--warn); color: #111; border: none; }
+    .btn.err { background: var(--err); color: #fff; border: none; }
+    .btn.sm { padding: 5px 9px; font-size: 11.5px; }
+    /* Room Members & Chat */
+    .member-chip { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--border); }
+    .member-chip.speaking { border-color: var(--ok); box-shadow: 0 0 0 3px rgba(16,185,129,.35); }
+    .chat-box { height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px; background: rgba(0,0,0,.18); border-radius: 12px; border: 1px solid var(--border); }
+    body.light .chat-box { background: rgba(15,23,42,.04); }
+    .msg { display: flex; gap: 8px; align-items: flex-start; }
+    .msg-bubble { background: var(--surface2); border: 1px solid var(--border); padding: 8px 11px; border-radius: 12px; max-width: 85%; font-size: 13px; line-height: 1.45; }
+    .msg.me { flex-direction: row-reverse; }
+    .msg.me .msg-bubble { background: rgba(99,102,241,.28); border-color: rgba(99,102,241,.5); }
+    /* Whiteboard */
+    .wb-wrap { position: relative; width: 100%; height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; touch-action: none; }
+    #wbCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+    #wbFloatImg { position: absolute; top: 12px; right: 12px; max-width: 180px; max-height: 160px; border-radius: 10px; border: 2px solid var(--accent2); box-shadow: var(--shadow); cursor: move; display: none; }
+    /* AI Output & Cards */
+    .ai-box { background: rgba(99,102,241,.09); border: 1px solid rgba(99,102,241,.35); border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.6; max-height: 360px; overflow-y: auto; }
+    .item-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(99,102,241,.2); color: #a5b4fc; border: 1px solid rgba(99,102,241,.35); }
+    body.light .tag { color: #4338ca; }
+    .prog-track { height: 10px; border-radius: 999px; background: rgba(148,163,184,.2); overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width .35s; }
+    /* Flashcard 3D */
+    .fc-card { min-height: 150px; border-radius: 14px; background: linear-gradient(135deg, rgba(99,102,241,.25), rgba(34,211,238,.18)); border: 1px solid var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; cursor: pointer; font-size: 15px; font-weight: 600; transition: transform .25s; }
+    .fc-card:active { transform: scale(.98); }
+    /* Toasts & Modal */
+    .toast-wrap { position: fixed; top: 14px; right: 14px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast { background: #1e293b; color: #f8fafc; border-left: 4px solid var(--accent2); padding: 11px 14px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.45); font-size: 12.5px; cursor: pointer; animation: slideIn .25s ease; }
+    @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .modal-bg { position: fixed; inset: 0; z-index: 999; background: rgba(2,6,23,.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 480px; max-height: 85dvh; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    @media (max-width: 680px) {
+      .app { grid-template-columns: 56px 1fr; }
+      .room-btn { width: 40px; height: 40px; font-size: 12px; }
+      .content { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Generic Modal -->
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalBody"></div>
+  </div>
+
+  <div class="app">
+    <!-- Left Multi-Room Rail -->
+    <aside class="rail" id="roomRail"></aside>
+
+    <div class="main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="top-left">
+          <span class="brand">∫ MathRoom Studio</span>
+          <span class="pill" id="connPill">⏳ Bağlanıyor</span>
+          <span class="pill" id="roomHeaderPill" onclick="openRoomManage()" title="Oda Ayarları">🏠 Oda Seç</span>
+          <span class="pill" id="roomCodePill" onclick="copyRoomCode()" title="Kodu Kopyala">📋 ---</span>
+        </div>
+        <div class="top-right">
+          <select id="langSelect" onchange="setLang(this.value)" title="Dil Modu">
+            <option value="tr">🇹🇷 TR</option>
+            <option value="en">🇬🇧 EN</option>
+            <option value="bilingual">🌐 TR + EN</option>
+          </select>
+          <select id="bgSelect" onchange="setBgEffect(this.value)" title="Arka Plan Efekti">
+            <option value="aurora">✨ Aurora Math</option>
+            <option value="matrix">💻 Cyber Matrix</option>
+            <option value="nebula">🌌 Sunset Nebula</option>
+            <option value="focus">🎯 Sade Odak</option>
+          </select>
+          <button class="pill" onclick="toggleTheme()" id="themeBtn">🌙</button>
+          <button class="pill" onclick="openNotifications()">🔔 <span class="badge" id="notifCount" style="display:none">0</span></button>
+          <button class="pill" onclick="openSettings()">⚙️</button>
+        </div>
+      </header>
+
+      <!-- Navigation Tabs -->
+      <nav class="tabs" id="mainTabs">
+        <button class="tab active" data-tab="room" onclick="switchTab('room')">🏠 <span data-i18n="tab_room">Canlı Oda</span></button>
+        <button class="tab" data-tab="courses" onclick="switchTab('courses')">📁 <span data-i18n="tab_courses">Dersler & AI</span></button>
+        <button class="tab" data-tab="exam" onclick="switchTab('exam')">🎯 <span data-i18n="tab_exam">Sınav & İspat</span></button>
+        <button class="tab" data-tab="gano" onclick="switchTab('gano')">📊 <span data-i18n="tab_gano">GANO & Çan</span> 🔒</button>
+        <button class="tab" data-tab="team" onclick="switchTab('team')">🏆 <span data-i18n="tab_team">Ekip & Takvim</span></button>
+        <button class="tab" data-tab="profile" onclick="switchTab('profile')">🎨 <span data-i18n="tab_profile">Avatar & Profil</span></button>
+      </nav>
+
+      <!-- Main Views -->
+      <main class="content">
+        <!-- 1. LIVE ROOM VIEW -->
+        <section class="view active" id="view-room">
+          <div class="card">
+            <div class="between">
+              <div class="row">
+                <h3 style="margin:0">🎙️ <span data-i18n="live_hall">Ortak Çalışma Salonu</span></h3>
+                <span class="tag" id="roleBadge">Üye</span>
+              </div>
+              <div class="row">
+                <button class="btn primary sm" id="micBtn" onclick="toggleVoice()">🎙️ Ses Aç</button>
+                <button class="btn sm" id="screenBtn" onclick="toggleScreenShare()">🖥️ Ekran Paylaş</button>
+                <button class="btn warn sm" onclick="sendSilentSignal('stuck')">🙋 Burada Takıldım</button>
+                <button class="btn ok sm" onclick="sendSilentSignal('gotit')">🔥 Süper Oturdu</button>
+              </div>
+            </div>
+            <div class="row" id="membersList" style="margin-top:10px"></div>
+            <div id="remoteMediaWrap" style="margin-top:8px;display:none">
+              <video id="remoteScreenVideo" autoplay playsinline controls style="width:100%;max-height:300px;border-radius:12px;background:#000"></video>
+            </div>
+            <div id="audioContainer" style="display:none"></div>
+          </div>
+
+          <div class="grid2">
+            <!-- Shared Whiteboard -->
+            <div class="card">
+              <div class="between" style="margin-bottom:8px">
+                <h3 style="margin:0">🖍️ Ortak Beyaz Tahta</h3>
+                <div class="row">
+                  <select id="wbGrid" onchange="redrawBg()">
+                    <option value="dark">Düz Koyu</option>
+                    <option value="white">Düz Beyaz</option>
+                    <option value="grid">Kareli Defter</option>
+                    <option value="xy">Koordinat (X-Y)</option>
+                    <option value="dots">Noktalı</option>
+                  </select>
+                  <button class="btn sm" id="penOnlyBtn" onclick="togglePenOnly()">✏️ Kalem Modu: Kapalı</button>
+                </div>
+              </div>
+              <div class="row" style="margin-bottom:8px">
+                <input type="color" id="wbColor" value="#22d3ee" style="width:36px;height:32px;padding:2px" />
+                <select id="wbTool">
+                  <option value="pen">Kalem</option>
+                  <option value="hl">Fosforlu</option>
+                  <option value="eraser">Silgi</option>
+                </select>
+                <input type="range" id="wbSize" min="2" max="18" value="3" style="width:70px" />
+                <label class="btn sm">🖼️ Foto Bg<input type="file" accept="image/*" hidden onchange="wbLoadImage(this,'bg')" /></label>
+                <label class="btn sm">📌 Köşe Kartı<input type="file" accept="image/*" hidden onchange="wbLoadImage(this,'card')" /></label>
+                <label class="btn sm">📄 PDF<input type="file" accept="application/pdf" hidden onchange="wbLoadPdf(this)" /></label>
+                <span id="pdfNav" style="display:none" class="row">
+                  <button class="btn sm" onclick="wbPdfPage(-1)">◀</button>
+                  <span id="pdfPageInfo" class="muted">1/1</span>
+                  <button class="btn sm" onclick="wbPdfPage(1)">▶</button>
+                </span>
+              </div>
+              <div class="wb-wrap" id="wbWrap">
+                <canvas id="wbCanvas"></canvas>
+                <img id="wbFloatImg" alt="Soru Kartı" />
+              </div>
+              <div class="between" style="margin-top:8px">
+                <div class="row">
+                  <button class="btn sm err" onclick="clearBoard(true)">🧹 Temizle</button>
+                  <button class="btn sm" onclick="document.getElementById('wbFloatImg').style.display='none'">Kartı Gizle</button>
+                </div>
+                <button class="btn sm ok" onclick="saveBoardToNotes()">💾 Tahtayı Nota Kaydet</button>
+              </div>
+            </div>
+
+            <!-- Live Chat + Pomodoro -->
+            <div class="card" style="display:flex;flex-direction:column;gap:10px">
+              <div class="between">
+                <h3 style="margin:0">💬 Oda Sohbeti & Odak</h3>
+                <div class="row">
+                  <span class="tag" id="pomoDisplay">25:00</span>
+                  <button class="btn sm primary" onclick="togglePomo()">▶/⏸</button>
+                  <button class="btn sm" onclick="resetPomo()">↺</button>
+                  <button class="btn sm" id="lofiBtn" onclick="toggleLofi()">🌧️ Lofi</button>
+                </div>
+              </div>
+              <div class="chat-box" id="chatBox"></div>
+              <form class="row" onsubmit="sendChat(event)" style="flex-wrap:nowrap">
+                <input id="chatInput" style="flex:1" placeholder="Mesaj veya formül yaz (örn: $\int x^2 dx$)..." autocomplete="off" />
+                <button class="btn primary" type="submit">Gönder</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. COURSES, NOTES & AI VIEW -->
+        <section class="view" id="view-courses">
+          <!-- Global Search -->
+          <div class="card">
+            <div class="row">
+              <input id="globalSearch" style="flex:1" placeholder="🔎 Tüm sınıflarda, notlarda, çıkmışlarda ve formüllerde ara..." oninput="renderMaterials()" />
+              <button class="btn sm" onclick="openTrashModal()">🗑️ 7 Günlük Çöp Kutusu</button>
+            </div>
+            <div class="row" style="margin-top:10px" id="gradeTabs">
+              <button class="btn sm primary" data-grade="1. Sınıf" onclick="setGrade('1. Sınıf')">1. Sınıf</button>
+              <button class="btn sm" data-grade="2. Sınıf" onclick="setGrade('2. Sınıf')">2. Sınıf</button>
+              <button class="btn sm" data-grade="3. Sınıf" onclick="setGrade('3. Sınıf')">3. Sınıf</button>
+              <button class="btn sm" data-grade="4. Sınıf" onclick="setGrade('4. Sınıf')">4. Sınıf</button>
+              <button class="btn sm" data-grade="Seçmeli" onclick="setGrade('Seçmeli')">Seçmeli</button>
+              <select id="termFilter" onchange="renderMaterials()">
+                <option value="Tümü">Tüm Dönemler</option>
+                <option value="Güz">Güz (Fall)</option>
+                <option value="Bahar">Bahar (Spring)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <!-- Upload & Note Entry -->
+            <div class="card">
+              <h3>📤 Not / Dosya / Çıkmış Yükle</h3>
+              <div class="grid2" style="gap:8px;margin-bottom:8px">
+                <input id="matCourse" placeholder="Ders Adı (örn: Analiz I)" />
+                <input id="matTopic" placeholder="Konu Adı (örn: Limit ve Süreklilik)" />
+              </div>
+              <div class="row" style="margin-bottom:8px">
+                <select id="matTerm">
+                  <option value="Güz">Güz (Fall)</option>
+                  <option value="Bahar">Bahar (Spring)</option>
+                </select>
+                <select id="matType">
+                  <option value="note">📝 Ders Notu</option>
+                  <option value="exam">📑 Çıkmış Soru</option>
+                  <option value="formula">📐 Formül Kartı</option>
+                </select>
+                <input id="matTitle" style="flex:1" placeholder="Başlık (örn: Vize Özeti)" />
+              </div>
+              <textarea id="matText" placeholder="Not içeriğini yaz (LaTeX destekli: $\lim_{x\to 0}\frac{\sin x}{x}=1$) veya aşağıdan fotoğraf/PDF yükle..."></textarea>
+              <div class="between" style="margin-top:8px">
+                <div class="row">
+                  <label class="btn sm">📎 Dosya/Foto Seç<input type="file" id="matFile" accept="image/*,.pdf,.txt,.md" hidden onchange="previewUploadFile(this)" /></label>
+                  <button class="btn sm warn" onclick="ocrImageToNote()">📸 Fotoğraftan Yazıya Çevir (AI)</button>
+                </div>
+                <button class="btn primary" onclick="uploadMaterial()">☁️ Yükle ve Bildir</button>
+              </div>
+              <div id="uploadFileName" class="muted" style="margin-top:6px"></div>
+            </div>
+
+            <!-- AI Merger, Missing Note Detective & Topic Assistant -->
+            <div class="card">
+              <div class="between">
+                <h3 style="margin:0">🤖 AI Not Birleştirici & Konu Asistanı</h3>
+                <select id="aiTopicSelect" style="max-width:210px"></select>
+              </div>
+              <p class="muted" style="margin:6px 0">Seçili konudaki tüm arkadaşların notlarını harmanlar, konuları karıştırmadan detaylı anlatır ve eksik noktaları tespit eder.</p>
+              <div class="row" style="margin-bottom:8px">
+                <button class="btn primary sm" onclick="aiMergeTopic()">✨ Notları Birleştir + Çalışma Koçu</button>
+                <button class="btn warn sm" onclick="aiGenerateFromPastExams()">📑 Çıkmıştan 5 Yeni Soru Üret</button>
+                <button class="btn sm" onclick="aiExtractFormulas()">📐 Formülleri Çıkar</button>
+              </div>
+              <div class="ai-box" id="aiMergeOutput">Bir konu seçip <b>Notları Birleştir</b> butonuna bas.</div>
+              <form class="row" style="margin-top:8px;flex-wrap:nowrap" onsubmit="askTopicAssistant(event)">
+                <input id="aiAskInput" style="flex:1" placeholder="Anlamadığın adımı veya soruyu bu konunun AI asistanına sor..." />
+                <button class="btn ok sm" type="submit">Sor</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Materials List -->
+          <div class="card">
+            <div class="between" style="margin-bottom:8px">
+              <h3 style="margin:0">📚 Oda Klasörleri & Dosyalar</h3>
+              <span class="muted" id="matCountLabel">0 kayıt</span>
+            </div>
